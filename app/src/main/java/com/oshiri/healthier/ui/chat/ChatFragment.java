@@ -8,21 +8,21 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import com.oshiri.healthier.databinding.FragmentNotificationsBinding;
+import com.oshiri.healthier.databinding.FragmentChatBinding;
 
 public class ChatFragment extends Fragment {
 
-private FragmentNotificationsBinding binding;
+private FragmentChatBinding binding;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
             ViewGroup container, Bundle savedInstanceState) {
         ChatViewModel notificationsViewModel =
                 new ViewModelProvider(this).get(ChatViewModel.class);
 
-    binding = FragmentNotificationsBinding.inflate(inflater, container, false);
+    binding = FragmentChatBinding.inflate(inflater, container, false);
     View root = binding.getRoot();
 
-        final TextView textView = binding.textNotifications;
+        final TextView textView = binding.textChat;
         notificationsViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
         return root;
     }

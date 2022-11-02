@@ -10,21 +10,21 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.oshiri.healthier.databinding.FragmentDashboardBinding;
+import com.oshiri.healthier.databinding.FragmentNotificacoesBinding;
 
 public class NotificacoesFragment extends Fragment {
 
-private FragmentDashboardBinding binding;
+private FragmentNotificacoesBinding binding;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
             ViewGroup container, Bundle savedInstanceState) {
         NotificacoesViewModel dashboardViewModel =
                 new ViewModelProvider(this).get(NotificacoesViewModel.class);
 
-    binding = FragmentDashboardBinding.inflate(inflater, container, false);
+    binding = FragmentNotificacoesBinding.inflate(inflater, container, false);
     View root = binding.getRoot();
 
-        final TextView textView = binding.textDashboard;
+        final TextView textView = binding.textNotificacoes;
         dashboardViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
         return root;
     }
