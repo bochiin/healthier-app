@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.oshiri.healthier.ui.home.HomeFragment"
+        android:label="@string/titulo_home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/navigation_notificacoes"
+        android:name="com.oshiri.healthier.ui.notificacoes.NotificacoesFragment"
+        android:label="@string/titulo_notificacoes"
+        tools:layout="@layout/fragment_notificacoes" />
+
+    <fragment
+        android:id="@+id/navigation_chat"
+        android:name="com.oshiri.healthier.ui.chat.ChatFragment"
+        android:label="@string/titulo_chat"
+        tools:layout="@layout/fragment_chat" />
+
+</navigation>
