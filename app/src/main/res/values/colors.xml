@@ -4,6 +4,9 @@
     <color name="azul_2">#395B80</color>
     <color name="azul_1">#134880</color>
     <color name="azul_3">#268FFF</color>
+    <color name="background">#F7FAFE</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="ic_default">#FF374957</color>
     <color name="black">#FF000000</color>
+
 </resources>

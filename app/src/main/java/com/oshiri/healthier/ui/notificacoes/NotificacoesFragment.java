@@ -16,13 +16,13 @@ public class NotificacoesFragment extends Fragment {
 
 private FragmentNotificacoesBinding binding;
 
-    public View onCreateView(@NonNull LayoutInflater inflater,
-            ViewGroup container, Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+
         NotificacoesViewModel dashboardViewModel =
                 new ViewModelProvider(this).get(NotificacoesViewModel.class);
 
-    binding = FragmentNotificacoesBinding.inflate(inflater, container, false);
-    View root = binding.getRoot();
+        binding = FragmentNotificacoesBinding.inflate(inflater, container, false);
+        View root = binding.getRoot();
 
         final TextView textView = binding.textNotificacoes;
         dashboardViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);

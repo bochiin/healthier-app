@@ -10,7 +10,7 @@ public class NotificacoesViewModel extends ViewModel {
 
     public NotificacoesViewModel() {
         mText = new MutableLiveData<>();
-        mText.setValue("This is dashboard fragment");
+        mText.setValue("Notificações fragment");
     }
 
     public LiveData<String> getText() {

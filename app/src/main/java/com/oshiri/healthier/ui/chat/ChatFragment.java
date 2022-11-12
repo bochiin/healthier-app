@@ -16,14 +16,14 @@ private FragmentChatBinding binding;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
             ViewGroup container, Bundle savedInstanceState) {
-        ChatViewModel notificationsViewModel =
-                new ViewModelProvider(this).get(ChatViewModel.class);
 
-    binding = FragmentChatBinding.inflate(inflater, container, false);
-    View root = binding.getRoot();
+        ChatViewModel chatViewModel = new ViewModelProvider(this).get(ChatViewModel.class);
+
+        binding = FragmentChatBinding.inflate(inflater, container, false);
+        View root = binding.getRoot();
 
         final TextView textView = binding.textChat;
-        notificationsViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
+        chatViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
         return root;
     }
 
