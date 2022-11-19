@@ -8,6 +8,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+
+import com.oshiri.healthier.MainActivity;
 import com.oshiri.healthier.databinding.FragmentChatBinding;
 
 public class ChatFragment extends Fragment {
@@ -22,8 +24,9 @@ private FragmentChatBinding binding;
         binding = FragmentChatBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        final TextView textView = binding.textChat;
-        chatViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
+        MainActivity main = (MainActivity) getActivity();
+        main.atualizarTituloTela("Chat");
+
         return root;
     }
 

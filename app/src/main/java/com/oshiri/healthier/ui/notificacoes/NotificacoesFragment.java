@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.oshiri.healthier.MainActivity;
 import com.oshiri.healthier.databinding.FragmentNotificacoesBinding;
 
 public class NotificacoesFragment extends Fragment {
@@ -24,8 +25,9 @@ private FragmentNotificacoesBinding binding;
         binding = FragmentNotificacoesBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        final TextView textView = binding.textNotificacoes;
-        dashboardViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
+        MainActivity main = (MainActivity) getActivity();
+        main.atualizarTituloTela("Notificações");
+
         return root;
     }
 

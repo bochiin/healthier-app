@@ -9,8 +9,17 @@
         <item name="colorSecondary">@color/azul_3</item>
         <item name="colorSecondaryVariant">@color/azul_3</item>
         <item name="colorOnSecondary">@color/black</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
-        <!-- Customize your theme here. -->
+
+        <item name="colorOutline">@color/outline</item>
+
+        <item name="actionOverflowButtonStyle">@style/OverFlow</item>
+
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
+
     </style>
+
+    <style name="OverFlow" parent="Widget.Material3.ActionBar.Solid">
+        <item name="android:src">@drawable/ic_configuracoes</item>
+    </style>
+
 </resources>

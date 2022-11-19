@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="azul_4">#73B7FF</color>
-    <color name="azul_2">#395B80</color>
+
     <color name="azul_1">#134880</color>
+    <color name="azul_2">#395B80</color>
     <color name="azul_3">#268FFF</color>
+    <color name="azul_4">#73B7FF</color>
+
     <color name="background">#F7FAFE</color>
     <color name="white">#FFFFFFFF</color>
     <color name="ic_default">#FF374957</color>
     <color name="black">#FF000000</color>
+
+    <color name="textColorPrimary">#395B80</color>
+    <color name="textColorSecondary">#A5ACB8</color>
+    <color name="outline">#E4E8EE</color>
 
 </resources>
