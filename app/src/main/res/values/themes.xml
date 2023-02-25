@@ -13,6 +13,7 @@
         <item name="colorOutline">@color/outline</item>
 
         <item name="actionOverflowButtonStyle">@style/OverFlow</item>
+        <item name="android:fontFamily">@font/poppins</item>
 
         <item name="android:statusBarColor">?attr/colorPrimary</item>
 
