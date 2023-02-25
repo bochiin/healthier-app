@@ -23,27 +23,81 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Resumo Geral"
+                android:layout_marginTop="10dp"
+                android:text="Consultas"
                 android:textAlignment="center"
 
-                android:textSize="16sp"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/taxaBatimentos"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="10dp">
 
-                <ImageView
-                    android:id="@+id/taxaGraficolinha"
+                <GridLayout
                     android:layout_width="match_parent"
-                    android:layout_height="60dp"
-                    android:layout_row="0"
-                    android:layout_column="0"
-                    android:layout_gravity="center"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    android:columnCount="5">
 
-                    app:srcCompat="@drawable/grafico_example" />
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_row="0"
+                        android:layout_column="0"
+                        android:layout_gravity="center"
+
+                        app:srcCompat="@drawable/ic_resumo_diario" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_row="0"
+                        android:layout_column="1"
+                        android:padding="16dp"
+                        android:gravity="center"
+                        android:text="Resumo diário"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="@color/textColorPrimary" />
+
+                </GridLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp">
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    android:columnCount="5">
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_row="0"
+                        android:layout_column="0"
+                        android:layout_gravity="center"
+
+                        app:srcCompat="@drawable/ic_historico" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_row="0"
+                        android:layout_column="1"
+                        android:padding="16dp"
+                        android:gravity="center"
+                        android:text="Histórico"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="@color/textColorPrimary" />
+                </GridLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
@@ -51,7 +105,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="Consultas"
+                android:text="Relatórios"
                 android:textAlignment="center"
 
                 android:textSize="20sp"

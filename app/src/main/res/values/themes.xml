@@ -6,8 +6,8 @@
         <item name="colorPrimaryVariant">@color/azul_1</item>
         <item name="colorOnPrimary">@color/white</item>
         <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/azul_3</item>
-        <item name="colorSecondaryVariant">@color/azul_3</item>
+        <item name="colorSecondary">@color/ic_default_2</item>
+        <item name="colorSecondaryVariant">@color/ic_default_2</item>
         <item name="colorOnSecondary">@color/black</item>
 
         <item name="colorOutline">@color/outline</item>
