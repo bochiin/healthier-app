@@ -6,8 +6,16 @@
     <string name="titulo_chat">Chat</string>
     <string name="titulo_login">Login</string>
 
-    <string name="form_usuario">Nome do usuário</string>
-    <string name="form_email">E-mail</string>
-    <string name="form_senha">Senha</string>
-    <string name="form_senhaConfirmacao">Confirmação senha</string>
+    <string name="logo_healthier">Logo Healthier</string>
+    <string name="crie_sua_conta">Crie sua conta</string>
+    <string name="cadastrar">Cadastrar</string>
+    <string name="j_tem_uma_conta_realizar_login">Já tem uma conta? Realizar login</string>
+    <string name="nome">Nome</string>
+    <string name="hintName">Insira seu nome</string>
+    <string name="hintSurname">Insira seu Sobrenome</string>
+    <string name="hintPassword">Insira uma senha</string>
+    <string name="hintConfirmPassword">Confirme a senha</string>
+    <string name="hintEmail">Insira seu email</string>
+
+
 </resources>

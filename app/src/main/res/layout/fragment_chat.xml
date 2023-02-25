@@ -18,6 +18,9 @@
 
         <include layout="@layout/frame_chat"/>
         <include layout="@layout/frame_chat"/>
+        <include layout="@layout/frame_chat"/>
+        <include layout="@layout/frame_chat"/>
+        <include layout="@layout/frame_chat"/>
 
     </LinearLayout>
 

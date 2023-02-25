@@ -46,7 +46,6 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/campo_usuario"
-            android:hint="@string/form_usuario"
 
             android:layout_width="match_parent"
             android:layout_height="50dp"
@@ -66,7 +65,6 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/campo_senha"
-            android:hint="@string/form_senha"
 
             android:layout_width="match_parent"
             android:layout_height="50dp"
