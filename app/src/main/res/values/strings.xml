@@ -7,6 +7,8 @@
     <string name="titulo_login">Login</string>
 
     <string name="logo_healthier">Logo Healthier</string>
+
+    <!--  Login/Cadastro  -->
     <string name="crie_sua_conta">Crie sua conta</string>
     <string name="cadastrar">Cadastrar</string>
     <string name="j_tem_uma_conta_realizar_login">Já tem uma conta? Realizar login</string>
@@ -17,5 +19,6 @@
     <string name="hintConfirmPassword">Confirme a senha</string>
     <string name="hintEmail">Insira seu email</string>
 
+    <string name="pesquisar">Pesquisar</string>
 
 </resources>
