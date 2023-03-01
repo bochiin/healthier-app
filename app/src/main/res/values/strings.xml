@@ -19,6 +19,9 @@
     <string name="hintConfirmPassword">Confirme a senha</string>
     <string name="hintEmail">Insira seu email</string>
 
+
+    <string name="dataPlaceholder">00/00/0000</string>
+    <string name="baixarRelatorio">Baixar relatório</string>
     <string name="pesquisar">Pesquisar</string>
 
 </resources>
