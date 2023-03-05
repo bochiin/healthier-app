@@ -1,18 +1,12 @@
 package com.oshiri.healthier;
 
 import android.os.Bundle;
-import android.view.View;
-
-import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
-import androidx.navigation.ui.AppBarConfiguration;
-import androidx.navigation.ui.NavigationUI;
+import androidx.fragment.app.FragmentTransaction;
 
-import com.oshiri.healthier.databinding.ActivityMainBinding;
+import com.google.android.material.appbar.MaterialToolbar;
+import com.oshiri.healthier.ui.cadastro.CadastroFragment;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -22,6 +16,13 @@ public class MainActivity extends AppCompatActivity {
 
         getSupportActionBar().hide();
         setContentView(R.layout.fragment_cadastro);
+
+        CadastroFragment cadastroFragment = new CadastroFragment();
+
+        FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
+        ft.add(R.id.fragment_cadastro, cadastroFragment);
+        ft.commit();
+
 //        getSupportActionBar().hide();
 //
 //        com.oshiri.healthier.databinding.ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
