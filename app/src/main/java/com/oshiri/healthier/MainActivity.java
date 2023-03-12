@@ -16,13 +16,13 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         getSupportActionBar().hide();
-        setContentView(R.layout.fragment_login);
+        setContentView(R.layout.activity_main);
 
-        LoginFragment cadastroFragment = new LoginFragment();
-
-        FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
-        ft.add(R.id.fragment_login, cadastroFragment);
-        ft.commit();
+//        LoginFragment loginFragment = new LoginFragment();
+//
+//        FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
+//        ft.add(R.id.fragment_login, loginFragment);
+//        ft.commit();
 
 //        getSupportActionBar().hide();
 //
@@ -55,9 +55,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void atualizarTituloTela(CharSequence nomeTela){
-        MaterialToolbar topAppBar = (MaterialToolbar) findViewById(R.id.topAppBar);
-        if (topAppBar != null)
-            topAppBar.setTitle(nomeTela);
+//        MaterialToolbar topAppBar = (MaterialToolbar) findViewById(R.id.topAppBar);
+//        if (topAppBar != null)
+//            topAppBar.setTitle(nomeTela);
     }
 
 }
