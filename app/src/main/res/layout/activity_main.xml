@@ -48,8 +48,8 @@
         app:menu="@menu/bottom_nav_menu"/>
 
     <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/fragment_cadastro"
-        android:name="com.oshiri.healthier.ui.cadastro.CadastroFragment"
+        android:id="@+id/fragment_login"
+        android:name="com.oshiri.healthier.ui.login.LoginFragment"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:defaultNavHost="true"

@@ -7,6 +7,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.oshiri.healthier.ui.cadastro.CadastroFragment;
+import com.oshiri.healthier.ui.login.LoginFragment;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -15,12 +16,12 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         getSupportActionBar().hide();
-        setContentView(R.layout.fragment_cadastro);
+        setContentView(R.layout.fragment_login);
 
-        CadastroFragment cadastroFragment = new CadastroFragment();
+        LoginFragment cadastroFragment = new LoginFragment();
 
         FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
-        ft.add(R.id.fragment_cadastro, cadastroFragment);
+        ft.add(R.id.fragment_login, cadastroFragment);
         ft.commit();
 
 //        getSupportActionBar().hide();

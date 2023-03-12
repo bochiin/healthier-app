@@ -1,10 +1,17 @@
 package com.oshiri.healthier.ui.cadastro;
 
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -12,6 +19,7 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.google.gson.Gson;
+import com.oshiri.healthier.MainActivity;
 import com.oshiri.healthier.R;
 import com.oshiri.healthier.databinding.FragmentCadastroBinding;
 import com.oshiri.healthier.utils.TextInputLayoutUtils;
@@ -31,6 +39,8 @@ public class CadastroFragment extends Fragment {
 
     private FragmentCadastroBinding binding;
 
+    private static final String LOGIN_TEXT = "Já tem uma conta? Realizar Login.";
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -43,10 +53,25 @@ public class CadastroFragment extends Fragment {
 
         View view = binding.getRoot();
 
+        SpannableString ss = new SpannableString(LOGIN_TEXT);
+        ClickableSpan clickableSpan = new ClickableSpan() {
+            @Override
+            public void onClick(@NonNull View view) {
+                // TODO aqui precisa ser a Activity de Login
+                startActivity(new Intent(getActivity(), MainActivity.class));
+            }
+        };
+        ss.setSpan(clickableSpan, LOGIN_TEXT.indexOf("Realizar"), LOGIN_TEXT.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        TextView textView = view.findViewById(R.id.login);
+        textView.setText(ss);
+        textView.setMovementMethod(LinkMovementMethod.getInstance());
+        textView.setHighlightColor(Color.TRANSPARENT);
+
         Button button = view.findViewById(R.id.btnSave);
         button.setOnClickListener(saveUser);
 
-        return binding.getRoot();
+        return view;
     }
 
     @Override

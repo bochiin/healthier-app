@@ -10,8 +10,8 @@
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="315dp"
-        android:layout_height="670dp"
+        android:layout_width="327dp"
+        android:layout_height="684dp"
 
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -137,13 +137,13 @@
 
 
         <Button
-            style="@style/Widget.Material3.Button.Icon"
             android:id="@+id/btnSave"
+            style="@style/Widget.Material3.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="36dp"
-            android:text="@string/cadastrar"
             android:backgroundTint="@color/azul_1"
+            android:text="@string/cadastrar"
             app:cornerRadius="5dp"
 
             app:layout_constraintEnd_toEndOf="parent"
@@ -152,17 +152,18 @@
             app:layout_constraintTop_toBottomOf="@+id/confirmPassword" />
 
         <TextView
-            android:id="@+id/swipeRight"
+            android:id="@+id/login"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="25dp"
 
-            android:text="@string/j_tem_uma_conta_realizar_login"
+            android:layout_marginTop="28dp"
+            android:text="@string/textLoginRedirect"
             android:textAlignment="center"
-            android:textSize="12sp"
+            android:textColorLink="@color/azul_3"
 
+            android:textSize="12sp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintHorizontal_bias="0.497"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/btnSave" />
 
