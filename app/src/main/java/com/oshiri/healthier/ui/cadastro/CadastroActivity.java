@@ -7,21 +7,18 @@ import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.google.gson.Gson;
-import com.oshiri.healthier.MainActivity;
 import com.oshiri.healthier.R;
-import com.oshiri.healthier.databinding.FragmentCadastroBinding;
+import com.oshiri.healthier.databinding.ActivityCadastroBinding;
+import com.oshiri.healthier.ui.login.LoginActivity;
 import com.oshiri.healthier.utils.TextInputLayoutUtils;
 import com.oshiri.healthier.vo.UserVO;
 
@@ -35,50 +32,40 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 
-public class CadastroFragment extends Fragment {
+public class CadastroActivity extends AppCompatActivity {
 
-    private FragmentCadastroBinding binding;
+    private ActivityCadastroBinding binding;
 
     private static final String LOGIN_TEXT = "Já tem uma conta? Realizar Login.";
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-    }
+        getSupportActionBar().hide();
+        setContentView(R.layout.activity_cadastro);
 
-    @Nullable
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        binding = FragmentCadastroBinding.inflate(inflater, container, false);
-
-        View view = binding.getRoot();
+        binding = ActivityCadastroBinding.inflate(getLayoutInflater());
 
         SpannableString ss = new SpannableString(LOGIN_TEXT);
         ClickableSpan clickableSpan = new ClickableSpan() {
             @Override
             public void onClick(@NonNull View view) {
                 // TODO aqui precisa ser a Activity de Login
-                startActivity(new Intent(getActivity(), MainActivity.class));
+                startActivity(new Intent(CadastroActivity.this, LoginActivity.class));
             }
         };
         ss.setSpan(clickableSpan, LOGIN_TEXT.indexOf("Realizar"), LOGIN_TEXT.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
-        TextView textView = view.findViewById(R.id.login);
+        TextView textView = findViewById(R.id.login);
         textView.setText(ss);
         textView.setMovementMethod(LinkMovementMethod.getInstance());
         textView.setHighlightColor(Color.TRANSPARENT);
 
-        Button button = view.findViewById(R.id.btnSave);
+        Button button = findViewById(R.id.btnSave);
         button.setOnClickListener(saveUser);
-
-        return view;
     }
 
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        binding = null;
-    }
+
 
     View.OnClickListener saveUser = view -> {
         String name = TextInputLayoutUtils.getValue(binding.name);

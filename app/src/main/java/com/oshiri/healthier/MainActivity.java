@@ -3,11 +3,6 @@ package com.oshiri.healthier;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.fragment.app.FragmentTransaction;
-
-import com.google.android.material.appbar.MaterialToolbar;
-import com.oshiri.healthier.ui.cadastro.CadastroFragment;
-import com.oshiri.healthier.ui.login.LoginFragment;
 
 public class MainActivity extends AppCompatActivity {
 

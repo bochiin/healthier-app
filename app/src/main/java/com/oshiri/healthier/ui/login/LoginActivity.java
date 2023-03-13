@@ -1,18 +1,24 @@
 package com.oshiri.healthier.ui.login;
 
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
-import android.view.LayoutInflater;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.google.gson.Gson;
 import com.oshiri.healthier.R;
-import com.oshiri.healthier.databinding.FragmentLoginBinding;
+import com.oshiri.healthier.ui.cadastro.CadastroActivity;
 import com.oshiri.healthier.utils.TextInputLayoutUtils;
 import com.oshiri.healthier.vo.UserVO;
 
@@ -27,50 +33,39 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
-public class LoginFragment extends Fragment {
-
-private FragmentLoginBinding binding;
+public class LoginActivity extends AppCompatActivity {
 
     private static final String REGISTER_TEXT = "Ainda não tem uma conta? Cadastre-se.";
 
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, 
-                             ViewGroup container,
-                             Bundle savedInstanceState) {
-        binding = FragmentLoginBinding.inflate(inflater, container, false);
-        View view = binding.getRoot();
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
+        getSupportActionBar().hide();
+        setContentView(R.layout.activity_login);
 
-        Button button = view.findViewById(R.id.btn_login);
+        Button button = findViewById(R.id.btn_login);
         button.setOnClickListener(login);
 
-//        SpannableString ss = new SpannableString(REGISTER_TEXT);
-//        ClickableSpan clickableSpan = new ClickableSpan() {
-//            @Override
-//            public void onClick(@NonNull View view) {
-//                // TODO aqui precisa ser a Activity de Cadastro
-//                startActivity(new Intent(getActivity(), MainActivity.class));
-//            }
-//        };
-//        ss.setSpan(clickableSpan, REGISTER_TEXT.indexOf("Cadastre-se"), REGISTER_TEXT.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-//
-//        TextView textView = view.findViewById(R.id.register);
-//        textView.setText(ss);
-//        textView.setMovementMethod(LinkMovementMethod.getInstance());
-//        textView.setHighlightColor(Color.TRANSPARENT);
+        SpannableString ss = new SpannableString(REGISTER_TEXT);
+        ClickableSpan clickableSpan = new ClickableSpan() {
+            @Override
+            public void onClick(@NonNull View view) {
+                // TODO aqui precisa ser a Activity de Cadastro
+                startActivity(new Intent(LoginActivity.this, CadastroActivity.class));
+            }
+        };
+        ss.setSpan(clickableSpan, REGISTER_TEXT.indexOf("Cadastre-se"), REGISTER_TEXT.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
-        return view;
-    }
-
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        binding = null;
+        TextView textView = findViewById(R.id.register);
+        textView.setText(ss);
+        textView.setMovementMethod(LinkMovementMethod.getInstance());
+        textView.setHighlightColor(Color.TRANSPARENT);
     }
 
     View.OnClickListener login = view -> {
-        String email = TextInputLayoutUtils.getValue(binding.email);
-        String password = TextInputLayoutUtils.getValue(binding.password);
+        String email = TextInputLayoutUtils.getValue(findViewById(R.id.email));
+        String password = TextInputLayoutUtils.getValue(findViewById(R.id.password));
 
         UserVO userVO = new UserVO(email, password);
 
