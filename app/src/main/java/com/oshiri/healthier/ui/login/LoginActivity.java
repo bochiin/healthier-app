@@ -10,6 +10,7 @@ import android.text.style.ClickableSpan;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -18,6 +19,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.gson.Gson;
 import com.oshiri.healthier.R;
+import com.oshiri.healthier.databinding.ActivityLoginBinding;
 import com.oshiri.healthier.ui.cadastro.CadastroActivity;
 import com.oshiri.healthier.utils.TextInputLayoutUtils;
 import com.oshiri.healthier.vo.UserVO;
@@ -37,12 +39,16 @@ public class LoginActivity extends AppCompatActivity {
 
     private static final String REGISTER_TEXT = "Ainda não tem uma conta? Cadastre-se.";
 
+    private ActivityLoginBinding binding;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        binding = ActivityLoginBinding.inflate(getLayoutInflater());
+
         getSupportActionBar().hide();
-        setContentView(R.layout.activity_login);
+        setContentView(binding.getRoot());
 
         Button button = findViewById(R.id.btn_login);
         button.setOnClickListener(login);
@@ -51,7 +57,6 @@ public class LoginActivity extends AppCompatActivity {
         ClickableSpan clickableSpan = new ClickableSpan() {
             @Override
             public void onClick(@NonNull View view) {
-                // TODO aqui precisa ser a Activity de Cadastro
                 startActivity(new Intent(LoginActivity.this, CadastroActivity.class));
             }
         };
@@ -64,8 +69,8 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     View.OnClickListener login = view -> {
-        String email = TextInputLayoutUtils.getValue(findViewById(R.id.email));
-        String password = TextInputLayoutUtils.getValue(findViewById(R.id.password));
+        String email = TextInputLayoutUtils.getValue(binding.email);
+        String password = TextInputLayoutUtils.getValue(binding.password);
 
         UserVO userVO = new UserVO(email, password);
 
@@ -92,6 +97,7 @@ public class LoginActivity extends AppCompatActivity {
                     public void onResponse(@NonNull Call call, @NonNull Response response) throws IOException {
                         boolean successful = response.isSuccessful();
                         if(successful) {
+                            Toast.makeText(LoginActivity.this, "Login com sucesso", Toast.LENGTH_SHORT).show();
                             //TODO redirecionar para home
                             System.out.println(response.body().string());
                         } else {

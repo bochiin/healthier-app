@@ -42,15 +42,13 @@ public class CadastroActivity extends AppCompatActivity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getSupportActionBar().hide();
-        setContentView(R.layout.activity_cadastro);
-
         binding = ActivityCadastroBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
         SpannableString ss = new SpannableString(LOGIN_TEXT);
         ClickableSpan clickableSpan = new ClickableSpan() {
             @Override
             public void onClick(@NonNull View view) {
-                // TODO aqui precisa ser a Activity de Login
                 startActivity(new Intent(CadastroActivity.this, LoginActivity.class));
             }
         };
@@ -64,8 +62,6 @@ public class CadastroActivity extends AppCompatActivity {
         Button button = findViewById(R.id.btnSave);
         button.setOnClickListener(saveUser);
     }
-
-
 
     View.OnClickListener saveUser = view -> {
         String name = TextInputLayoutUtils.getValue(binding.name);
@@ -87,7 +83,7 @@ public class CadastroActivity extends AppCompatActivity {
         RequestBody body = RequestBody.create(new Gson().toJson(userVO), MediaType.get("application/json; charset=utf-8"));
 
         Request request = new Request.Builder()
-                .url("http://10.0.2.2:8080/user")
+                .url("http://10.0.2.2:8080/register")
                 .post(body)
                 .build();
 
