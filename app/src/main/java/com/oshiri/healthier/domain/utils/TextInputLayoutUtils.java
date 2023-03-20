@@ -1,4 +1,4 @@
-package com.oshiri.healthier.utils;
+package com.oshiri.healthier.domain.utils;
 
 import android.widget.EditText;
 

@@ -1,8 +1,10 @@
-package com.oshiri.healthier;
+package com.oshiri.healthier.ui;
 
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.oshiri.healthier.R;
 
 public class MainActivity extends AppCompatActivity {
 
