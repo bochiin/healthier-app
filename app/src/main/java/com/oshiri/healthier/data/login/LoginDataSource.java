@@ -7,15 +7,16 @@ import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.gson.Gson;
+import com.oshiri.healthier.data.BaseDataSource;
 import com.oshiri.healthier.data.ConnectionClient;
 import com.oshiri.healthier.domain.vo.UserVO;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
-public class LoginDataSource {
+public class LoginDataSource extends BaseDataSource {
 
-    public static final String URL_LOGIN_USER = "http://192.168.0.106:8080/login";
+    public static final String URL_LOGIN_USER = BASE_URL + "login";
 
     public void login(Context context, final UserVO user, View view) throws JSONException {
         JSONObject jsonObject = new JSONObject(new Gson().toJson(user));
@@ -25,9 +26,7 @@ public class LoginDataSource {
                     Snackbar.make(view, "Login realizado com sucesso", Snackbar.LENGTH_SHORT).show();
                     // TODO redirecionar para home
                 },
-                error -> {
-                    Snackbar.make(view, "Erro ao realizar login.", Snackbar.LENGTH_SHORT).show();
-                });
+                error -> Snackbar.make(view, "Erro ao realizar login.", Snackbar.LENGTH_SHORT).show());
 
         ConnectionClient.getInstance(context).addToRequestQueue(sr);
     }

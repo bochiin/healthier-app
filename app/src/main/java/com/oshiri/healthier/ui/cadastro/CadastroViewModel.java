@@ -17,7 +17,7 @@ import com.oshiri.healthier.domain.vo.UserVO;
 public class CadastroViewModel extends ViewModel {
 
     private final MutableLiveData<String> mText;
-    private RegisterUserUseCase registerUserUseCase = new RegisterUserUseCase();
+    private final RegisterUserUseCase registerUserUseCase = new RegisterUserUseCase();
 
     public CadastroViewModel() {
         mText = new MutableLiveData<>();

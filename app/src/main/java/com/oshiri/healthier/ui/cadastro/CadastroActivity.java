@@ -30,12 +30,13 @@ public class CadastroActivity extends AppCompatActivity {
 
     private static final String LOGIN_TEXT = "Já tem uma conta? Realizar Login.";
 
-    private CadastroViewModel cadastroViewModel = new CadastroViewModel();
+    private final CadastroViewModel cadastroViewModel = new CadastroViewModel();
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getSupportActionBar().hide();
+
         binding = ActivityCadastroBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 

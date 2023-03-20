@@ -11,7 +11,7 @@ import org.json.JSONException;
 
 public class RegisterUserUseCase {
 
-    private CadastroDataSource cadastroDataSource = new CadastroDataSource();
+    private final CadastroDataSource cadastroDataSource = new CadastroDataSource();
 
     public void invoke(Context context, UserVO user, View view) throws ValidationException, JSONException {
         if(!user.getPassword().equals(user.getConfirmPassword())) {
