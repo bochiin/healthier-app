@@ -1,4 +1,4 @@
-package com.oshiri.healthier.vo;
+package com.oshiri.healthier.domain.vo;
 
 
 public class UserVO {
@@ -6,12 +6,14 @@ public class UserVO {
     private String surname;
     private String email;
     private String password;
+    private String confirmPassword;
 
-    public UserVO(String name, String surname, String email, String password) {
+    public UserVO(String name, String surname, String email, String password, String confirmPassword) {
         this.name = name;
         this.surname = surname;
         this.email = email;
         this.password = password;
+        this.confirmPassword = confirmPassword;
     }
 
     public UserVO(String email, String password) {
@@ -49,5 +51,13 @@ public class UserVO {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
+
+    public void setConfirmPassword(String confirmPassword) {
+        this.confirmPassword = confirmPassword;
     }
 }

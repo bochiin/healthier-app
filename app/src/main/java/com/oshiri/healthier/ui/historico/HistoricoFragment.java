@@ -9,8 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.oshiri.healthier.MainActivity;
-import com.oshiri.healthier.databinding.FragmentChatBinding;
+import com.oshiri.healthier.ui.MainActivity;
 import com.oshiri.healthier.databinding.FragmentHistoricoBinding;
 
 public class HistoricoFragment extends Fragment {
