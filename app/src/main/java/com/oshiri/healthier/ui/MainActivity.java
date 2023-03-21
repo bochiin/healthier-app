@@ -1,10 +1,14 @@
 package com.oshiri.healthier.ui;
 
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.oshiri.healthier.R;
+import com.oshiri.healthier.domain.utils.LoginUtils;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -14,6 +18,10 @@ public class MainActivity extends AppCompatActivity {
 
         getSupportActionBar().hide();
         setContentView(R.layout.activity_main);
+
+        SharedPreferences keys = LoginUtils.getSharedPreferences(this.getApplicationContext());
+        String username = keys.getString("username", "");
+        System.out.println(username);
 
 //        LoginFragment loginFragment = new LoginFragment();
 //
