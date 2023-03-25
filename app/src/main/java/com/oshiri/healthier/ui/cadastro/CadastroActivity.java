@@ -17,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.snackbar.Snackbar;
 import com.oshiri.healthier.R;
 import com.oshiri.healthier.databinding.ActivityCadastroBinding;
+import com.oshiri.healthier.databinding.FragmentCadastroBinding;
 import com.oshiri.healthier.domain.useCases.RegisterUserUseCase;
 import com.oshiri.healthier.domain.exceptions.ValidationException;
 import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
@@ -26,7 +27,7 @@ import com.oshiri.healthier.ui.login.LoginActivity;
 
 public class CadastroActivity extends AppCompatActivity {
 
-    private ActivityCadastroBinding binding;
+    private FragmentCadastroBinding binding;
 
     private static final String LOGIN_TEXT = "Já tem uma conta? Realizar Login.";
 
@@ -37,14 +38,14 @@ public class CadastroActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         getSupportActionBar().hide();
 
-        binding = ActivityCadastroBinding.inflate(getLayoutInflater());
+        binding = FragmentCadastroBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
         SpannableString ss = new SpannableString(LOGIN_TEXT);
         ClickableSpan clickableSpan = new ClickableSpan() {
             @Override
             public void onClick(@NonNull View view) {
-                startActivity(new Intent(CadastroActivity.this, LoginActivity.class));
+                startActivity(new Intent(getApplicationContext(), LoginActivity.class));
             }
         };
         ss.setSpan(clickableSpan, LOGIN_TEXT.indexOf("Realizar"), LOGIN_TEXT.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);

@@ -22,10 +22,7 @@ public class LoginDataSource extends BaseDataSource {
         JSONObject jsonObject = new JSONObject(new Gson().toJson(user));
 
         JsonObjectRequest sr = new JsonObjectRequest(Request.Method.POST, URL_LOGIN_USER, jsonObject,
-                response -> {
-                    Snackbar.make(view, "Login realizado com sucesso", Snackbar.LENGTH_SHORT).show();
-                    // TODO redirecionar para home
-                },
+                response -> Snackbar.make(view, "Login realizado com sucesso", Snackbar.LENGTH_SHORT).show(),
                 error -> Snackbar.make(view, "Erro ao realizar login.", Snackbar.LENGTH_SHORT).show());
 
         ConnectionClient.getInstance(context).addToRequestQueue(sr);

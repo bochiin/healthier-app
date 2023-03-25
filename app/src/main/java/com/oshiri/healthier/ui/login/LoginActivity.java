@@ -18,6 +18,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.oshiri.healthier.R;
 import com.oshiri.healthier.databinding.ActivityLoginBinding;
 import com.oshiri.healthier.data.login.LoginDataSource;
+import com.oshiri.healthier.databinding.FragmentLoginBinding;
+import com.oshiri.healthier.ui.MainActivity;
 import com.oshiri.healthier.ui.cadastro.CadastroActivity;
 import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
 import com.oshiri.healthier.domain.vo.UserVO;
@@ -26,7 +28,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private static final String REGISTER_TEXT = "Ainda não tem uma conta? Cadastre-se.";
 
-    private ActivityLoginBinding binding;
+    private FragmentLoginBinding binding;
 
     private LoginViewModel loginViewModel = new LoginViewModel();
 
@@ -34,7 +36,7 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        binding = ActivityLoginBinding.inflate(getLayoutInflater());
+        binding = FragmentLoginBinding.inflate(getLayoutInflater());
 
         getSupportActionBar().hide();
         setContentView(binding.getRoot());
