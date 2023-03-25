@@ -5,14 +5,17 @@ import android.view.View;
 
 import androidx.lifecycle.ViewModel;
 
+import com.google.android.material.snackbar.Snackbar;
 import com.oshiri.healthier.data.login.LoginDataSource;
 import com.oshiri.healthier.databinding.ActivityLoginBinding;
+import com.oshiri.healthier.domain.exceptions.ValidationException;
+import com.oshiri.healthier.domain.useCases.LoginUseCase;
 import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
 import com.oshiri.healthier.domain.vo.UserVO;
 
 public class LoginViewModel extends ViewModel {
 
-    private LoginDataSource loginDataSource = new LoginDataSource();
+    private LoginUseCase loginUseCase = new LoginUseCase();
 
     public View.OnClickListener realizarLogin(ActivityLoginBinding binding, Context context) {
         return view -> {
@@ -22,7 +25,11 @@ public class LoginViewModel extends ViewModel {
             UserVO userVO = new UserVO(email, password);
 
             try {
-                loginDataSource.login(context, userVO, view);
+                loginUseCase.invoke(context, userVO, view);
+
+            } catch (ValidationException ve) {
+                Snackbar.make(view, ve.getMessage(), Snackbar.LENGTH_SHORT).show();
+                ve.printStackTrace();
 
             } catch (Exception e) {
                 e.printStackTrace();
