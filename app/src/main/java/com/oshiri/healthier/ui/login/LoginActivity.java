@@ -8,7 +8,6 @@ import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
 import android.view.View;
-import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -16,13 +15,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.oshiri.healthier.R;
-import com.oshiri.healthier.databinding.ActivityLoginBinding;
-import com.oshiri.healthier.data.login.LoginDataSource;
 import com.oshiri.healthier.databinding.FragmentLoginBinding;
-import com.oshiri.healthier.ui.MainActivity;
 import com.oshiri.healthier.ui.cadastro.CadastroActivity;
-import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
-import com.oshiri.healthier.domain.vo.UserVO;
 
 public class LoginActivity extends AppCompatActivity {
 

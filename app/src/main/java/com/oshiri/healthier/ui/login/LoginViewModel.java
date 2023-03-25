@@ -7,14 +7,12 @@ import android.view.View;
 import androidx.lifecycle.ViewModel;
 
 import com.google.android.material.snackbar.Snackbar;
-import com.oshiri.healthier.data.login.LoginDataSource;
-import com.oshiri.healthier.databinding.ActivityLoginBinding;
 import com.oshiri.healthier.databinding.FragmentLoginBinding;
 import com.oshiri.healthier.domain.exceptions.ValidationException;
 import com.oshiri.healthier.domain.useCases.LoginUseCase;
 import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
 import com.oshiri.healthier.domain.vo.UserVO;
-import com.oshiri.healthier.ui.MainActivity;
+import com.oshiri.healthier.MainActivity;
 
 public class LoginViewModel extends ViewModel {
 

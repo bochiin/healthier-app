@@ -9,7 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.oshiri.healthier.ui.MainActivity;
+import com.oshiri.healthier.MainActivity;
 import com.oshiri.healthier.databinding.FragmentHomeBinding;
 
 public class HomeFragment extends Fragment {
