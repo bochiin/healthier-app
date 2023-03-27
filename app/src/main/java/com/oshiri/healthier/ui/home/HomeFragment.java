@@ -25,9 +25,6 @@ public class HomeFragment extends Fragment {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        MainActivity main = (MainActivity) getActivity();
-        main.atualizarTituloTela("");
-
         return root;
     }
 

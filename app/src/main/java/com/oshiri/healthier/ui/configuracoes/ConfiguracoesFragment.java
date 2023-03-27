@@ -24,9 +24,6 @@ private FragmentConfiguracoesBinding binding;
         binding = FragmentConfiguracoesBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        MainActivity main = (MainActivity) getActivity();
-        main.atualizarTituloTela("Configurações");
-
         return root;
     }
 

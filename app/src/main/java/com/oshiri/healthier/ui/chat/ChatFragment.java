@@ -24,9 +24,6 @@ public class ChatFragment extends Fragment {
         binding = FragmentChatBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        MainActivity main = (MainActivity) getActivity();
-        main.atualizarTituloTela("Chat");
-
         return root;
     }
 

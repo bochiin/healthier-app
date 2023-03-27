@@ -24,9 +24,6 @@ private FragmentResumoBinding binding;
         binding = FragmentResumoBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        MainActivity main = (MainActivity) getActivity();
-        main.atualizarTituloTela("Resumo Diário");
-
         return root;
     }
 

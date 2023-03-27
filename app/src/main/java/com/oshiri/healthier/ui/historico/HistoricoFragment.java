@@ -24,9 +24,6 @@ private FragmentHistoricoBinding binding;
         binding = FragmentHistoricoBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        MainActivity main = (MainActivity) getActivity();
-        main.atualizarTituloTela("Histórico");
-
         return root;
     }
 

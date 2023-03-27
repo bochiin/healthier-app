@@ -24,9 +24,6 @@ private FragmentRelatorioBinding binding;
         binding = FragmentRelatorioBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        MainActivity main = (MainActivity) getActivity();
-        main.atualizarTituloTela("Relatório");
-
         return root;
     }
 
