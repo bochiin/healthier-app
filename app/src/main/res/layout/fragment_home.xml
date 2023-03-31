@@ -33,13 +33,15 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp">
+                android:layout_marginVertical="10dp"
+                android:layout_marginHorizontal="20dp">
 
                 <GridLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="10dp"
+                    android:paddingVertical="2dp"
+                    android:paddingHorizontal="10dp"
                     android:columnCount="5">
 
                     <ImageView
@@ -69,13 +71,15 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp">
+                android:layout_marginVertical="10dp"
+                android:layout_marginHorizontal="20dp">
 
                 <GridLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="10dp"
+                    android:paddingVertical="2dp"
+                    android:paddingHorizontal="10dp"
                     android:columnCount="5">
 
                     <ImageView
@@ -114,13 +118,15 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp">
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginVertical="10dp">
 
                 <GridLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="10dp"
+                    android:paddingVertical="2dp"
+                    android:paddingHorizontal="10dp"
                     android:columnCount="5">
 
                     <ImageView
@@ -150,13 +156,15 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp">
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginVertical="10dp">
 
                 <GridLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="10dp"
+                    android:paddingVertical="2dp"
+                    android:paddingHorizontal="10dp"
                     android:columnCount="5">
 
                     <ImageView
