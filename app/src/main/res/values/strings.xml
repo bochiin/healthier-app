@@ -27,5 +27,6 @@
     <string name="hint_login_email">Insira o email</string>
     <string name="passwordRec">Esqueceu sua senha?</string>
     <string name="btnLogin">Entrar</string>
+    <string name="configuration">Configurações</string>
 
 </resources>
