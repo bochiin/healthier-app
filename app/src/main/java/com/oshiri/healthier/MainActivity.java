@@ -1,5 +1,6 @@
 package com.oshiri.healthier;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -18,6 +19,7 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.oshiri.healthier.R;
 import com.oshiri.healthier.databinding.ActivityMainBinding;
+import com.oshiri.healthier.ui.configuracoes.ConfigurationActivity;
 import com.oshiri.healthier.ui.login.LoginFragment;
 
 public class MainActivity extends AppCompatActivity {
@@ -47,26 +49,5 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
-    View.OnClickListener expandMenu = view -> {
-        PopupMenu popupMenu = new PopupMenu(view.getContext(), binding.configuration);
-
-        popupMenu.setOnMenuItemClickListener(item -> {
-            switch (item.getItemId()) {
-                case R.id.navigation_home:
-                    Toast.makeText(this, "Home clicked", Toast.LENGTH_SHORT).show();
-                    return true;
-                case R.id.navigation_notificacoes:
-                    Toast.makeText(this, "Notificações clicked", Toast.LENGTH_SHORT).show();
-                    return true;
-                case R.id.navigation_chat:
-                    Toast.makeText(this, "Chat clicked", Toast.LENGTH_SHORT).show();
-                    return true;
-            }
-
-            return false;
-        });
-
-        popupMenu.inflate(R.menu.menu_configuracoes);
-        popupMenu.show();
-    };
+    View.OnClickListener expandMenu = view -> startActivity(new Intent(MainActivity.this, ConfigurationActivity.class));
 }
