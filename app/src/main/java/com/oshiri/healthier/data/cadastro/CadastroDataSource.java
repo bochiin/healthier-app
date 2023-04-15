@@ -24,7 +24,6 @@ public class CadastroDataSource extends BaseDataSource {
         JsonObjectRequest sr = new JsonObjectRequest(Request.Method.POST, URL_REGISTER_NEW_USER, jsonObject,
                 response -> {
                     Snackbar.make(view, "Cadastrado com sucesso.", Snackbar.LENGTH_SHORT).show();
-                    // TODO redirecionar para tela de login
                 },
                 error -> Snackbar.make(view, "Erro ao cadastrar usuário.", Snackbar.LENGTH_SHORT).show()
         );
