@@ -1,26 +1,20 @@
 package com.oshiri.healthier;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
-import android.widget.PopupMenu;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.fragment.app.FragmentTransaction;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
-import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.oshiri.healthier.R;
+import com.oshiri.healthier.data.healthConnect.HealthConnectManager;
 import com.oshiri.healthier.databinding.ActivityMainBinding;
 import com.oshiri.healthier.ui.configuracoes.ConfigurationActivity;
-import com.oshiri.healthier.ui.login.LoginFragment;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -32,11 +26,13 @@ public class MainActivity extends AppCompatActivity {
         com.oshiri.healthier.databinding.ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        HealthConnectManager.getInstance(getApplication());
+
         BottomNavigationView navView = findViewById(R.id.nav_view);
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
-        AppBarConfiguration appBarConfiguration = new AppBarConfiguration.Builder(R.id.navigation_home, R.id.navigation_chat, R.id.navigation_notificacoes)
-                .build();
+        AppBarConfiguration appBarConfiguration =
+                new AppBarConfiguration.Builder(R.id.navigation_home, R.id.navigation_chat, R.id.navigation_notificacoes).build();
 
         View configurations = findViewById(R.id.configuration);
         configurations.setOnClickListener(expandMenu);

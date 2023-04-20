@@ -41,6 +41,14 @@ dependencies {
 
     implementation 'com.android.volley:volley:1.2.1'
 
+    implementation ('org.jetbrains.kotlin:kotlin-reflect:1.8.20'){
+         exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib'
+    }
+
+    implementation ('androidx.health.connect:connect-client:1.0.0-alpha11') {
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib'
+    }
+
     implementation 'com.google.android.material:material:1.8.0'
     implementation 'com.google.code.gson:gson:2.10.1'
 
