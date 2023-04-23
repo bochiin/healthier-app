@@ -16,6 +16,8 @@ import com.oshiri.healthier.data.healthConnect.HealthConnectManager;
 import com.oshiri.healthier.databinding.ActivityMainBinding;
 import com.oshiri.healthier.ui.configuracoes.ConfigurationActivity;
 
+import java.util.Set;
+
 public class MainActivity extends AppCompatActivity {
 
     @Override
@@ -25,8 +27,6 @@ public class MainActivity extends AppCompatActivity {
 
         com.oshiri.healthier.databinding.ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-
-        HealthConnectManager.getInstance(getApplication());
 
         BottomNavigationView navView = findViewById(R.id.nav_view);
         // Passing each menu ID as a set of Ids because each
