@@ -9,6 +9,7 @@ import com.google.android.material.snackbar.Snackbar;
 import com.google.gson.Gson;
 import com.oshiri.healthier.data.BaseDataSource;
 import com.oshiri.healthier.data.ConnectionClient;
+import com.oshiri.healthier.data.health.VolleyCallBack;
 import com.oshiri.healthier.domain.vo.UserVO;
 
 import org.json.JSONException;
@@ -18,14 +19,25 @@ public class LoginDataSource extends BaseDataSource {
 
     public static final String URL_LOGIN_USER = BASE_URL + "login";
 
-    public void login(Context context, final UserVO user, View view) throws JSONException {
+    public void login(VolleyCallBack callBack, Context context, final UserVO user, View view) throws JSONException {
         JSONObject jsonObject = new JSONObject(new Gson().toJson(user));
 
         JsonObjectRequest sr = new JsonObjectRequest(Request.Method.POST, URL_LOGIN_USER, jsonObject,
-                response -> Snackbar.make(view, "Login realizado com sucesso", Snackbar.LENGTH_SHORT).show(),
-                error -> Snackbar.make(view, "Erro ao realizar login.", Snackbar.LENGTH_SHORT).show());
+                response -> {
+                    try {
+                        user.setToken((String) response.get("token"));
+                        Snackbar.make(view, "Login realizado com sucesso", Snackbar.LENGTH_SHORT).show();
+
+                        callBack.onSuccess();
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+                },
+                error -> {
+                    Snackbar.make(view, "Erro ao realizar login.", Snackbar.LENGTH_SHORT).show();
+                    throw new RuntimeException();
+        });
 
         ConnectionClient.getInstance(context).addToRequestQueue(sr);
     }
-
 }

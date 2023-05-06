@@ -1,12 +1,16 @@
 package com.oshiri.healthier.domain.vo;
 
 
-public class UserVO {
+import java.io.Serializable;
+
+public class UserVO implements Serializable {
     private String name;
     private String surname;
     private String email;
     private String password;
     private String confirmPassword;
+    private String token;
+    public static final String ID_KEY = "user";
 
     public UserVO(String name, String surname, String email, String password, String confirmPassword) {
         this.name = name;
@@ -59,5 +63,13 @@ public class UserVO {
 
     public void setConfirmPassword(String confirmPassword) {
         this.confirmPassword = confirmPassword;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
     }
 }
