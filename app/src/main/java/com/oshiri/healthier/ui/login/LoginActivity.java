@@ -15,7 +15,6 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.oshiri.healthier.R;
-import com.oshiri.healthier.data.healthConnect.HealthConnectManager;
 import com.oshiri.healthier.databinding.FragmentLoginBinding;
 import com.oshiri.healthier.ui.cadastro.CadastroActivity;
 
@@ -37,8 +36,6 @@ public class LoginActivity extends AppCompatActivity {
 
         getSupportActionBar().hide();
         setContentView(binding.getRoot());
-
-        HealthConnectManager.getInstance(getApplication()).hasAllPermissions(Set.of(""));
 
         binding.btnLogin.setOnClickListener(loginViewModel.realizarLogin(binding, this));
 
