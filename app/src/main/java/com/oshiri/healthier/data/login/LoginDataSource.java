@@ -34,8 +34,8 @@ public class LoginDataSource extends BaseDataSource {
                     }
                 },
                 error -> {
+                    System.out.println(error.getMessage());
                     Snackbar.make(view, "Erro ao realizar login.", Snackbar.LENGTH_SHORT).show();
-                    throw new RuntimeException();
         });
 
         ConnectionClient.getInstance(context).addToRequestQueue(sr);

@@ -10,17 +10,23 @@
     android:paddingTop="?attr/actionBarSize"
     android:paddingBottom="?attr/actionBarSize">
 
-    <LinearLayout
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_marginTop="30dp"/>
 
-        <include layout="@layout/frame_chat"/>
-        <include layout="@layout/frame_chat"/>
-        <include layout="@layout/frame_chat"/>
-        <include layout="@layout/frame_chat"/>
-        <include layout="@layout/frame_chat"/>
+<!--    <LinearLayout-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:orientation="vertical">-->
 
-    </LinearLayout>
+<!--        <include layout="@layout/frame_chat"/>-->
+<!--        <include layout="@layout/frame_chat"/>-->
+<!--        <include layout="@layout/frame_chat"/>-->
+<!--        <include layout="@layout/frame_chat"/>-->
+<!--        <include layout="@layout/frame_chat"/>-->
+
+<!--    </LinearLayout>-->
 
 </androidx.constraintlayout.widget.ConstraintLayout>

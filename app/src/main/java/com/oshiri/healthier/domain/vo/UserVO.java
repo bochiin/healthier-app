@@ -4,6 +4,7 @@ package com.oshiri.healthier.domain.vo;
 import java.io.Serializable;
 
 public class UserVO implements Serializable {
+    private String id;
     private String name;
     private String surname;
     private String email;
@@ -23,6 +24,14 @@ public class UserVO implements Serializable {
     public UserVO(String email, String password) {
         this.email = email;
         this.password = password;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getName() {

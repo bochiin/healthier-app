@@ -14,9 +14,12 @@ import com.oshiri.healthier.domain.vo.UserVO;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-public class CadastroDataSource extends BaseDataSource {
+import java.util.List;
+
+public class UserDataSource extends BaseDataSource {
 
     public static final String URL_REGISTER_NEW_USER = BASE_URL + "register";
+    public static final String URL_CONSULT_USERS = BASE_URL + "api/users";
 
     public void registerNewUser(Context context, final UserVO user, View view) throws JSONException {
         JSONObject jsonObject = new JSONObject(new Gson().toJson(user));
@@ -29,6 +32,10 @@ public class CadastroDataSource extends BaseDataSource {
         );
 
         ConnectionClient.getInstance(context).addToRequestQueue(sr);
+    }
+
+    public List<UserVO> getUsers(Context context, View view) {
+        return null;
     }
 
 }
