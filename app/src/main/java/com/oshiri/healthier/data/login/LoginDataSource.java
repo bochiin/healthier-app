@@ -10,6 +10,7 @@ import com.google.gson.Gson;
 import com.oshiri.healthier.data.BaseDataSource;
 import com.oshiri.healthier.data.ConnectionClient;
 import com.oshiri.healthier.data.health.VolleyCallBack;
+import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 
 import org.json.JSONException;
@@ -19,13 +20,13 @@ public class LoginDataSource extends BaseDataSource {
 
     public static final String URL_LOGIN_USER = BASE_URL + "login";
 
-    public void login(VolleyCallBack callBack, Context context, final UserVO user, View view) throws JSONException {
-        JSONObject jsonObject = new JSONObject(new Gson().toJson(user));
+    public void login(VolleyCallBack callBack, Context context, final PatientVO patientVO, View view) throws JSONException {
+        JSONObject jsonObject = toJson(patientVO);
 
         JsonObjectRequest sr = new JsonObjectRequest(Request.Method.POST, URL_LOGIN_USER, jsonObject,
                 response -> {
                     try {
-                        user.setToken((String) response.get("token"));
+                        patientVO.setToken((String) response.get("token"));
                         Snackbar.make(view, "Login realizado com sucesso", Snackbar.LENGTH_SHORT).show();
 
                         callBack.onSuccess();

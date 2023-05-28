@@ -13,6 +13,7 @@ import com.oshiri.healthier.databinding.FragmentLoginBinding;
 import com.oshiri.healthier.domain.exceptions.ValidationException;
 import com.oshiri.healthier.domain.useCases.LoginUseCase;
 import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
+import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 import com.oshiri.healthier.MainActivity;
 
@@ -27,7 +28,7 @@ public class LoginViewModel extends ViewModel {
             String email = TextInputLayoutUtils.getValue(binding.email);
             String password = TextInputLayoutUtils.getValue(binding.password);
 
-            UserVO userVO = new UserVO(email, password);
+            PatientVO userVO = new PatientVO(email, password);
 
             try {
 

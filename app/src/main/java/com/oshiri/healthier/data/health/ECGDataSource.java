@@ -22,7 +22,7 @@ public class ECGDataSource extends BaseDataSource {
     public static final String URL_SAVE_RECORD = BASE_URL + "api/saveECGRecord";
 
     public void saveRecord(Context context, ECGVO ecgRecord) throws JSONException {
-        JSONObject jsonObject = new JSONObject(new Gson().toJson(ecgRecord));
+        JSONObject jsonObject = toJson(ecgRecord);
 
         JsonObjectRequest sr = new JsonObjectRequest(Request.Method.POST, URL_SAVE_RECORD, jsonObject,
                 response -> { },

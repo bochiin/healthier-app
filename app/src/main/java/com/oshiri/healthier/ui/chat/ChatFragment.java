@@ -13,8 +13,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.oshiri.healthier.MainActivity;
 import com.oshiri.healthier.databinding.FragmentChatBinding;
+import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,7 +49,7 @@ public class ChatFragment extends Fragment {
         List<UserVO> users = new ArrayList<>();
 
         for (int i = 0; i < size; i++) {
-            users.add(new UserVO("Teste" + (i + 1), ""));
+            users.add(new PatientVO("Teste" + (i + 1), ""));
         }
 
         return users;

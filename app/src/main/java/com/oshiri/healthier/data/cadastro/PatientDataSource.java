@@ -7,22 +7,25 @@ import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.oshiri.healthier.data.BaseDataSource;
 import com.oshiri.healthier.data.ConnectionClient;
+import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.time.LocalDate;
 import java.util.List;
 
-public class UserDataSource extends BaseDataSource {
+public class PatientDataSource extends BaseDataSource {
 
-    public static final String URL_REGISTER_NEW_USER = BASE_URL + "register";
+    public static final String URL_REGISTER_NEW_USER = BASE_URL + "registerPatient";
     public static final String URL_CONSULT_USERS = BASE_URL + "api/users";
 
-    public void registerNewUser(Context context, final UserVO user, View view) throws JSONException {
-        JSONObject jsonObject = new JSONObject(new Gson().toJson(user));
+    public void registerNewPatient(Context context, final PatientVO patientVO, View view) throws JSONException {
+        JSONObject jsonObject = toJson(patientVO);
 
         JsonObjectRequest sr = new JsonObjectRequest(Request.Method.POST, URL_REGISTER_NEW_USER, jsonObject,
                 response -> {
