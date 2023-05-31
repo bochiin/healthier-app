@@ -6,22 +6,22 @@ import java.time.LocalTime;
 
 public class ECGVO implements Serializable {
 
-    private UserVO user;
+    private PatientVO patientVO;
     private BigDecimal rate;
     private LocalTime time;
 
-    public ECGVO(UserVO user, BigDecimal rate, LocalTime time) {
-        this.user = user;
+    public ECGVO(PatientVO patientVO, BigDecimal rate, LocalTime time) {
+        this.patientVO = patientVO;
         this.rate = rate;
         this.time = time;
     }
 
-    public UserVO getUser() {
-        return user;
+    public PatientVO getPatientVO() {
+        return patientVO;
     }
 
-    public void setUser(UserVO user) {
-        this.user = user;
+    public void setPatientVO(PatientVO patientVO) {
+        this.patientVO = patientVO;
     }
 
     public BigDecimal getRate() {

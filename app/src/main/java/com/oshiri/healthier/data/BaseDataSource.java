@@ -18,6 +18,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
+import java.util.List;
 
 public abstract class BaseDataSource {
 
@@ -56,7 +57,7 @@ public abstract class BaseDataSource {
         return jsonObject;
     }
 
-    public JSONObject toJson(ECGVO ecgvo) throws JSONException {
+    public JSONObject toJson(List<ECGVO> ecgvo) throws JSONException {
         return new JSONObject(gson.toJson(ecgvo));
     }
 
