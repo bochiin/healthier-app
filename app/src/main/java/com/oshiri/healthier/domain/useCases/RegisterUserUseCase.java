@@ -3,30 +3,30 @@ package com.oshiri.healthier.domain.useCases;
 import android.content.Context;
 import android.view.View;
 
-import com.oshiri.healthier.data.cadastro.UserDataSource;
+import com.oshiri.healthier.data.cadastro.PatientDataSource;
 import com.oshiri.healthier.domain.exceptions.ValidationException;
-import com.oshiri.healthier.domain.vo.UserVO;
+import com.oshiri.healthier.domain.vo.PatientVO;
 
 import org.json.JSONException;
 
 public class RegisterUserUseCase {
 
-    private final UserDataSource userDataSource = new UserDataSource();
+    private final PatientDataSource patientDataSource = new PatientDataSource();
 
-    public void invoke(Context context, UserVO user, View view) throws ValidationException, JSONException {
-        if(!user.getPassword().equals(user.getConfirmPassword()))
+    public void invoke(Context context, PatientVO patientVO, View view) throws ValidationException, JSONException {
+        if(!patientVO.getPassword().equals(patientVO.getConfirmPassword()))
             throw new ValidationException("As senhas não coincidem");
 
-        if(user.getName() == null || user.getName().isBlank())
+        if(patientVO.getName() == null || patientVO.getName().isBlank())
             throw new ValidationException("Nome não informado");
 
-        if(user.getEmail() == null || user.getEmail().isBlank())
+        if(patientVO.getEmail() == null || patientVO.getEmail().isBlank())
             throw new ValidationException("E-mail não informado");
 
-        if(user.getSurname() == null || user.getSurname().isBlank())
+        if(patientVO.getSurname() == null || patientVO.getSurname().isBlank())
             throw new ValidationException("Sobrenome não informado");
 
-        userDataSource.registerNewUser(context, user, view);
+        patientDataSource.registerNewPatient(context, patientVO, view);
     }
 
 }

@@ -9,6 +9,8 @@ import com.oshiri.healthier.domain.vo.UserVO;
 
 import org.json.JSONException;
 
+import java.math.BigDecimal;
+import java.time.LocalTime;
 import java.util.concurrent.TimeUnit;
 
 public class HealthDataManager {
@@ -49,7 +51,7 @@ public class HealthDataManager {
             @Override
             public void run() {
                 try {
-                    ecgDataSource.saveRecord(context, new ECGVO(user, 2, 2));
+                    ecgDataSource.saveRecord(context, new ECGVO(user, BigDecimal.valueOf(2), LocalTime.now()));
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }

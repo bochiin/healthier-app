@@ -13,7 +13,10 @@ import com.oshiri.healthier.databinding.FragmentCadastroBinding;
 import com.oshiri.healthier.domain.exceptions.ValidationException;
 import com.oshiri.healthier.domain.useCases.RegisterUserUseCase;
 import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
+import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
+
+import java.time.LocalDate;
 
 public class CadastroViewModel extends ViewModel {
 
@@ -38,10 +41,11 @@ public class CadastroViewModel extends ViewModel {
             String password = TextInputLayoutUtils.getValue(binding.password);
             String confirmPassword = TextInputLayoutUtils.getValue(binding.confirmPassword);
 
-            UserVO userVO = new UserVO(name, surname, email, password, confirmPassword);
+            PatientVO patientVO = new PatientVO(name, surname, email, password, confirmPassword);
+            patientVO.setDateOfBirth(LocalDate.of(2000, 10, 10));
 
             try {
-                registerUserUseCase.invoke(context, userVO, view);
+                registerUserUseCase.invoke(context, patientVO, view);
 
             } catch (ValidationException ve) {
                 ve.printStackTrace();

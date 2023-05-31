@@ -32,13 +32,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-public class UserDataSource extends BaseDataSource {
+public class PatientDataSource extends BaseDataSource {
 
-    public static final String URL_REGISTER_NEW_USER = BASE_URL + "register";
+    public static final String URL_REGISTER_NEW_USER = BASE_URL + "registerPatient";
     public static final String URL_CONSULT_USERS = BASE_URL + "api/users";
 
-    public void registerNewUser(Context context, final UserVO user, View view) throws JSONException {
-        JSONObject jsonObject = new JSONObject(new Gson().toJson(user));
+    public void registerNewPatient(Context context, final PatientVO patientVO, View view) throws JSONException {
+        JSONObject jsonObject = toJson(patientVO);
 
         JsonObjectRequest sr = new JsonObjectRequest(Request.Method.POST, URL_REGISTER_NEW_USER, jsonObject,
                 response -> {

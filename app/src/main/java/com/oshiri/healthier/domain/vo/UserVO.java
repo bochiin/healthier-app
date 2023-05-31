@@ -3,8 +3,9 @@ package com.oshiri.healthier.domain.vo;
 
 import java.io.Serializable;
 
-public class UserVO implements Serializable {
+public abstract class UserVO implements Serializable {
     private Long id;
+    private String id;
     private String name;
     private String surname;
     private String email;
