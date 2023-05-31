@@ -26,10 +26,10 @@ public class ECGDataSource extends BaseDataSource {
 
         JsonObjectRequest sr = new JsonObjectRequest(Request.Method.POST, URL_SAVE_RECORD, jsonObject,
                 response -> { },
-                error -> System.out.print("Erro ao salvar registros ECG")){
+                error -> System.out.print("Erro ao salvar registros ECG")) {
 
             @Override
-            public Map<String, String> getHeaders() throws AuthFailureError {
+            public Map<String, String> getHeaders() {
                 HashMap<String, String> headers = createBasicHeaderAuth(ecgRecord.getUser());
                 headers.put("Content-Type", "application/json");
 
