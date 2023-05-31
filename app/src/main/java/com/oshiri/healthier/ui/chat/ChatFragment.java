@@ -55,13 +55,4 @@ public class ChatFragment extends Fragment {
         binding = null;
     }
 
-    public static List<UserVO> createUserVO(int size) {
-        List<UserVO> users = new ArrayList<>();
-
-        for (int i = 0; i < size; i++) {
-            users.add(new PatientVO("Teste" + (i + 1), ""));
-        }
-
-        return users;
-    }
 }

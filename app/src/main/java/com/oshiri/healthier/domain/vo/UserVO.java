@@ -5,7 +5,6 @@ import java.io.Serializable;
 
 public abstract class UserVO implements Serializable {
     private Long id;
-    private String id;
     private String name;
     private String surname;
     private String email;
