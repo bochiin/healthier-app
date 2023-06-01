@@ -26,7 +26,12 @@ public class LoginDataSource extends BaseDataSource {
         JsonObjectRequest sr = new JsonObjectRequest(Request.Method.POST, URL_LOGIN_USER, jsonObject,
                 response -> {
                     try {
-                        patientVO.setToken((String) response.get("token"));
+                        patientVO.setId(response.getLong("id"));
+                        patientVO.setName(response.getString("name"));
+                        patientVO.setSurname(response.getString("surname"));
+                        patientVO.setPassword("");
+                        patientVO.setToken(response.getString("token"));
+
                         Snackbar.make(view, "Login realizado com sucesso", Snackbar.LENGTH_SHORT).show();
 
                         callBack.onSuccess();
