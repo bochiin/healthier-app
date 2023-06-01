@@ -8,20 +8,13 @@ import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
 import android.view.View;
-import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.material.snackbar.Snackbar;
 import com.oshiri.healthier.R;
-import com.oshiri.healthier.databinding.ActivityCadastroBinding;
 import com.oshiri.healthier.databinding.FragmentCadastroBinding;
-import com.oshiri.healthier.domain.useCases.RegisterUserUseCase;
-import com.oshiri.healthier.domain.exceptions.ValidationException;
-import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
-import com.oshiri.healthier.domain.vo.UserVO;
 import com.oshiri.healthier.ui.login.LoginActivity;
 
 

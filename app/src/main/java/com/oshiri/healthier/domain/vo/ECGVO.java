@@ -2,26 +2,19 @@ package com.oshiri.healthier.domain.vo;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
-public class ECGVO implements Serializable {
+public class ECGVO extends DataHealthVO implements Serializable {
 
-    private PatientVO patientVO;
     private BigDecimal rate;
     private LocalTime time;
 
-    public ECGVO(PatientVO patientVO, BigDecimal rate, LocalTime time) {
-        this.patientVO = patientVO;
+    public ECGVO(PatientVO patientVO, BigDecimal rate, LocalTime time, LocalDateTime date) {
         this.rate = rate;
         this.time = time;
-    }
-
-    public PatientVO getPatientVO() {
-        return patientVO;
-    }
-
-    public void setPatientVO(PatientVO patientVO) {
-        this.patientVO = patientVO;
+        setPatientVO(patientVO);
+        setDate(date);
     }
 
     public BigDecimal getRate() {

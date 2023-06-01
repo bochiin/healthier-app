@@ -10,11 +10,13 @@ import com.oshiri.healthier.domain.vo.ECGVO;
 import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.lang.reflect.Type;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
@@ -45,20 +47,25 @@ public abstract class BaseDataSource {
         }
     }
 
+    static class LocalDateTimeAdapter implements JsonSerializer<LocalDateTime> {
+        public JsonElement serialize(LocalDateTime time, Type typeOfSrc, JsonSerializationContext context) {
+            return new JsonPrimitive(time.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
+        }
+    }
+
     Gson gson = new GsonBuilder()
             .setPrettyPrinting()
             .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
             .registerTypeAdapter(LocalTime.class, new LocalTimeAdapter())
+            .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
             .create();
 
     public JSONObject toJson(PatientVO patientVO) throws JSONException {
-        JSONObject jsonObject = new JSONObject(gson.toJson(patientVO));
-        jsonObject.put("type", "patient");
-        return jsonObject;
+        return new JSONObject(gson.toJson(patientVO));
     }
 
-    public JSONObject toJson(List<ECGVO> ecgvo) throws JSONException {
-        return new JSONObject(gson.toJson(ecgvo));
+    public JSONArray toJson(List<ECGVO> ecgvo) throws JSONException {
+        return new JSONArray(gson.toJson(ecgvo));
     }
 
 }

@@ -4,11 +4,13 @@ import android.content.Context;
 
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
+import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.oshiri.healthier.data.BaseDataSource;
 import com.oshiri.healthier.data.ConnectionClient;
 import com.oshiri.healthier.domain.vo.ECGVO;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -21,9 +23,9 @@ public class ECGDataSource extends BaseDataSource {
     public static final String URL_SAVE_RECORD = BASE_URL + "api/saveECGRecord";
 
     public void saveRecord(Context context, List<ECGVO> ecgRecords) throws JSONException {
-        JSONObject jsonObject = toJson(ecgRecords);
+        JSONArray jsonArray = toJson(ecgRecords);
 
-        JsonObjectRequest sr = new JsonObjectRequest(Request.Method.POST, URL_SAVE_RECORD, jsonObject,
+        JsonArrayRequest sr = new JsonArrayRequest(Request.Method.POST, URL_SAVE_RECORD, jsonArray,
                 response -> { },
                 error -> System.out.print("Erro ao salvar registros ECG")){
 

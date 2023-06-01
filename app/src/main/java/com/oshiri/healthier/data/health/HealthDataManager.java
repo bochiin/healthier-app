@@ -4,15 +4,11 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 
-import com.oshiri.healthier.domain.vo.ECGVO;
 import com.oshiri.healthier.domain.vo.PatientVO;
-import com.oshiri.healthier.domain.vo.UserVO;
 
 import org.json.JSONException;
 
 import java.io.IOException;
-import java.math.BigDecimal;
-import java.time.LocalTime;
 import java.util.concurrent.TimeUnit;
 
 public class HealthDataManager {
@@ -53,7 +49,7 @@ public class HealthDataManager {
             @Override
             public void run() {
                 try {
-                    ecgDataSource.saveRecord(context, SmartwatchSimulator.getECGRecord(patient));
+                    ecgDataSource.saveRecord(context, SmartwatchSimulator.getECGRecord(patient, context));
                 } catch (JSONException | IOException e) {
                     throw new RuntimeException(e);
                 }
