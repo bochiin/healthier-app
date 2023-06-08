@@ -1,8 +1,9 @@
 package com.oshiri.healthier.domain.vo;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public class SleepPeriodVO {
+public class SleepPeriodVO extends DataHealthVO implements Serializable {
 
     private LocalDateTime dateStart;
 

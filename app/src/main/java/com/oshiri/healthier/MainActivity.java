@@ -13,6 +13,7 @@ import androidx.navigation.ui.NavigationUI;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.oshiri.healthier.data.health.HealthDataManager;
 import com.oshiri.healthier.databinding.ActivityMainBinding;
+import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 import com.oshiri.healthier.ui.configuracoes.ConfigurationActivity;
 
@@ -20,10 +21,10 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        UserVO user = (UserVO) getIntent().getExtras().getSerializable(UserVO.ID_KEY);
+        PatientVO patient = (PatientVO) getIntent().getExtras().getSerializable(UserVO.ID_KEY);
 
         // Iniciando comunicação passiva com a API
-        HealthDataManager.getInstance(this, user);
+        HealthDataManager.getInstance(this, patient);
 
         super.onCreate(savedInstanceState);
         getSupportActionBar().hide();

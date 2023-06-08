@@ -4,13 +4,11 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 
-import com.oshiri.healthier.domain.vo.ECGVO;
-import com.oshiri.healthier.domain.vo.UserVO;
+import com.oshiri.healthier.domain.vo.PatientVO;
 
 import org.json.JSONException;
 
-import java.math.BigDecimal;
-import java.time.LocalTime;
+import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
 public class HealthDataManager {
@@ -28,13 +26,13 @@ public class HealthDataManager {
     /**
      * Quando chamado pela primeira vez inicia handlers e começa a se comunica passivamente com a API
      * @param context
-     * @param user
+     * @param patient
      * @return Instância única do HealthDataManager
      */
-    public static HealthDataManager getInstance(Context context, UserVO user){
+    public static HealthDataManager getInstance(Context context, PatientVO patient){
         if (instance == null) {
             instance = new HealthDataManager();
-            instance.initHandlerECGData(context, user);
+            instance.initHandlerECGData(context, patient);
         }
 
         return instance;
@@ -43,16 +41,16 @@ public class HealthDataManager {
     /**
      * TODO Simular dados sendo recebidos por bluetooth
      * @param context
-     * @param user
+     * @param patient
      */
-    private void initHandlerECGData(Context context, UserVO user) {
+    private void initHandlerECGData(Context context, PatientVO patient) {
         Runnable timedTask = new Runnable() {
 
             @Override
             public void run() {
                 try {
-                    ecgDataSource.saveRecord(context, new ECGVO(user, BigDecimal.valueOf(2), LocalTime.now()));
-                } catch (JSONException e) {
+                    ecgDataSource.saveRecord(context, SmartwatchSimulator.getECGRecord(patient, context));
+                } catch (JSONException | IOException e) {
                     throw new RuntimeException(e);
                 }
 
