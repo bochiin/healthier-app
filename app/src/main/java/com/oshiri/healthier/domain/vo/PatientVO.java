@@ -18,8 +18,9 @@ public class PatientVO extends UserVO implements Serializable {
 
     private List<WeightVO> weights;
 
-    public PatientVO(String name, String surname, String email, String password, String confirmPassword) {
+    public PatientVO(String name, String surname, String email, String password, String confirmPassword, LocalDate dateOfBirth) {
         super(name, surname, email, password, confirmPassword);
+        setDateOfBirth(dateOfBirth);
     }
 
     public PatientVO(String email, String password) {

@@ -8,18 +8,18 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.google.android.material.snackbar.Snackbar;
-import com.oshiri.healthier.databinding.ActivityCadastroBinding;
 import com.oshiri.healthier.databinding.FragmentCadastroBinding;
 import com.oshiri.healthier.domain.exceptions.ValidationException;
 import com.oshiri.healthier.domain.useCases.RegisterUserUseCase;
 import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
 import com.oshiri.healthier.domain.vo.PatientVO;
-import com.oshiri.healthier.domain.vo.UserVO;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class CadastroViewModel extends ViewModel {
 
+    private final static DateTimeFormatter DATE_FORMATTER_BR = DateTimeFormatter.ofPattern("d/M/yyyy");
     private final MutableLiveData<String> mText;
     private final RegisterUserUseCase registerUserUseCase = new RegisterUserUseCase();
 
@@ -40,9 +40,9 @@ public class CadastroViewModel extends ViewModel {
             String email = TextInputLayoutUtils.getValue(binding.email);
             String password = TextInputLayoutUtils.getValue(binding.password);
             String confirmPassword = TextInputLayoutUtils.getValue(binding.confirmPassword);
+            LocalDate dateOfBirth = LocalDate.parse(TextInputLayoutUtils.getValue(binding.dateOfBirthField), DATE_FORMATTER_BR);
 
-            PatientVO patientVO = new PatientVO(name, surname, email, password, confirmPassword);
-            patientVO.setDateOfBirth(LocalDate.of(2000, 10, 10));
+            PatientVO patientVO = new PatientVO(name, surname, email, password, confirmPassword, dateOfBirth);
 
             try {
                 registerUserUseCase.invoke(context, patientVO, view);

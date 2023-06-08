@@ -15,6 +15,7 @@
     <string name="nome">Nome</string>
     <string name="hintName">Insira seu nome</string>
     <string name="hintSurname">Insira seu Sobrenome</string>
+    <string name="hintDateOfBirth">Insira sua data de nascimento</string>
     <string name="hintPassword">Insira uma senha</string>
     <string name="hintConfirmPassword">Confirme a senha</string>
     <string name="hintEmail">Insira seu email</string>
