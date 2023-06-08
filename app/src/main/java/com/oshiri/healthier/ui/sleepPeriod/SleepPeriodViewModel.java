@@ -1,16 +1,16 @@
-package com.oshiri.healthier.ui.resumo;
+package com.oshiri.healthier.ui.sleepPeriod;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-public class ResumoViewModel extends ViewModel {
+public class SleepPeriodViewModel extends ViewModel {
 
     private final MutableLiveData<String> mText;
 
-    public ResumoViewModel() {
+    public SleepPeriodViewModel() {
         mText = new MutableLiveData<>();
-        mText.setValue("Resumo Diário fragment");
+        mText.setValue("Sleep Period fragment");
     }
 
     public LiveData<String> getText() {

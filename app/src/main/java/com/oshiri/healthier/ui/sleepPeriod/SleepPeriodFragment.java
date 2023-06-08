@@ -1,4 +1,4 @@
-package com.oshiri.healthier.ui.historico;
+package com.oshiri.healthier.ui.sleepPeriod;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -9,25 +9,24 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.oshiri.healthier.MainActivity;
-import com.oshiri.healthier.databinding.FragmentHistoricoBinding;
+import com.oshiri.healthier.databinding.FragmentSleepPeriodBinding;
 
-public class HistoricoFragment extends Fragment {
+public class SleepPeriodFragment extends Fragment {
 
-private FragmentHistoricoBinding binding;
+    private FragmentSleepPeriodBinding binding;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
             ViewGroup container, Bundle savedInstanceState) {
 
-        HistoricoViewModel historicoViewModel = new ViewModelProvider(this).get(HistoricoViewModel.class);
+        SleepPeriodViewModel sleepPeriodViewModel = new ViewModelProvider(this).get(SleepPeriodViewModel.class);
 
-        binding = FragmentHistoricoBinding.inflate(inflater, container, false);
+        binding = FragmentSleepPeriodBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
         return root;
     }
 
-@Override
+    @Override
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;

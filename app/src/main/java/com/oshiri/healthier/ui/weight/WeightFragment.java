@@ -1,4 +1,4 @@
-package com.oshiri.healthier.ui.resumo;
+package com.oshiri.healthier.ui.weight;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -9,25 +9,24 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.oshiri.healthier.MainActivity;
-import com.oshiri.healthier.databinding.FragmentResumoBinding;
+import com.oshiri.healthier.databinding.FragmentWeightBinding;
 
-public class ResumoFragment extends Fragment {
+public class WeightFragment extends Fragment {
 
-private FragmentResumoBinding binding;
+    private FragmentWeightBinding binding;
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        ResumoViewModel resumoViewModel =
-                new ViewModelProvider(this).get(ResumoViewModel.class);
+        WeightViewModel weightViewModel =
+                new ViewModelProvider(this).get(WeightViewModel.class);
 
-        binding = FragmentResumoBinding.inflate(inflater, container, false);
+        binding = FragmentWeightBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
         return root;
     }
 
-@Override
+    @Override
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;

@@ -1,16 +1,16 @@
-package com.oshiri.healthier.ui.historico;
+package com.oshiri.healthier.ui.weight;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-public class HistoricoViewModel extends ViewModel {
+public class WeightViewModel extends ViewModel {
 
     private final MutableLiveData<String> mText;
 
-    public HistoricoViewModel() {
+    public WeightViewModel() {
         mText = new MutableLiveData<>();
-        mText.setValue("Histórico fragment");
+        mText.setValue("Weight fragment");
     }
 
     public LiveData<String> getText() {
