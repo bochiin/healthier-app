@@ -38,7 +38,7 @@
             android:layout_height="wrap_content"
             android:text="@string/crie_sua_conta"
             android:textAlignment="center"
-            android:textColor="@color/azul_1"
+            android:textColor="@color/blue_1"
 
             android:textSize="20sp"
             android:textStyle="bold"
@@ -159,7 +159,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="36dp"
-            android:backgroundTint="@color/azul_1"
+            android:backgroundTint="@color/blue_1"
             android:text="@string/cadastrar"
             app:cornerRadius="5dp"
 
@@ -176,7 +176,7 @@
             android:layout_marginTop="28dp"
             android:text="@string/textLoginRedirect"
             android:textAlignment="center"
-            android:textColorLink="@color/azul_3"
+            android:textColorLink="@color/blue_3"
 
             android:textSize="12sp"
             app:layout_constraintEnd_toEndOf="parent"

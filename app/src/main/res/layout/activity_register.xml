@@ -13,10 +13,10 @@
 
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/fragment"
-            android:name="com.oshiri.healthier.ui.cadastro.CadastroActivity"
+            android:name="com.oshiri.healthier.ui.cadastro.RegisterActivity"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            tools:layout="@layout/fragment_cadastro" />
+            tools:layout="@layout/fragment_register" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

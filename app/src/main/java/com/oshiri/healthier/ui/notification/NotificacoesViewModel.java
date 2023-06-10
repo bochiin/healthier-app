@@ -1,16 +1,16 @@
-package com.oshiri.healthier.ui.configuracoes;
+package com.oshiri.healthier.ui.notification;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-public class ConfiguracoesViewModel extends ViewModel {
+public class NotificacoesViewModel extends ViewModel {
 
     private final MutableLiveData<String> mText;
 
-    public ConfiguracoesViewModel() {
+    public NotificacoesViewModel() {
         mText = new MutableLiveData<>();
-        mText.setValue("Configurações fragment");
+        mText.setValue("Notificações fragment");
     }
 
     public LiveData<String> getText() {

@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <color name="azul_1">#134880</color>
-    <color name="azul_2">#395B80</color>
-    <color name="azul_3">#268FFF</color>
-    <color name="azul_4">#73B7FF</color>
+    <color name="blue_1">#134880</color>
+    <color name="blue_2">#395B80</color>
+    <color name="blue_3">#268FFF</color>
+    <color name="blue_4">#73B7FF</color>
+    <color name="gray">#DDDEDF</color>
     <color name="ic_default_2">#007BFF</color>
 
     <color name="background">#F7FAFE</color>

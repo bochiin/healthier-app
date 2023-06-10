@@ -16,17 +16,16 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.material.textfield.TextInputLayout;
 import com.oshiri.healthier.R;
-import com.oshiri.healthier.databinding.FragmentCadastroBinding;
+import com.oshiri.healthier.databinding.FragmentRegisterBinding;
 import com.oshiri.healthier.ui.login.LoginActivity;
 
 import java.util.Calendar;
 
 
-public class CadastroActivity extends AppCompatActivity {
+public class RegisterActivity extends AppCompatActivity {
 
-    private FragmentCadastroBinding binding;
+    private FragmentRegisterBinding binding;
 
     private static final String LOGIN_TEXT = "Já tem uma conta? Realizar Login.";
 
@@ -40,7 +39,7 @@ public class CadastroActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         getSupportActionBar().hide();
 
-        binding = FragmentCadastroBinding.inflate(getLayoutInflater());
+        binding = FragmentRegisterBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
         dateOfBirthField = findViewById(R.id.dateOfBirthField);

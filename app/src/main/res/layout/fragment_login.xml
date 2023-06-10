@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:text="@string/login_message"
             android:textAlignment="center"
-            android:textColor="@color/azul_1"
+            android:textColor="@color/blue_1"
 
             android:textSize="20sp"
             android:textStyle="bold"
@@ -97,7 +97,7 @@
 
             android:layout_height="wrap_content"
             android:layout_marginTop="50dp"
-            android:backgroundTint="@color/azul_1"
+            android:backgroundTint="@color/blue_1"
             android:text="@string/btnLogin"
             app:cornerRadius="5dp"
 

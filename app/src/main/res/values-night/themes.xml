@@ -2,12 +2,12 @@
     <!-- Base application theme. -->
     <style name="Theme.Healthier" parent="Theme.MaterialComponents.DayNight">
         <!-- Primary brand color. -->
-        <item name="colorPrimary">@color/azul_4</item>
-        <item name="colorPrimaryVariant">@color/azul_1</item>
+        <item name="colorPrimary">@color/blue_4</item>
+        <item name="colorPrimaryVariant">@color/blue_1</item>
         <item name="colorOnPrimary">@color/black</item>
         <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/azul_3</item>
-        <item name="colorSecondaryVariant">@color/azul_3</item>
+        <item name="colorSecondary">@color/blue_3</item>
+        <item name="colorSecondaryVariant">@color/blue_3</item>
         <item name="colorOnSecondary">@color/black</item>
         <!-- Status bar color. -->
         <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>

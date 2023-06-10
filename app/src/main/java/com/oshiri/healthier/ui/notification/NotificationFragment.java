@@ -1,4 +1,4 @@
-package com.oshiri.healthier.ui.notificacoes;
+package com.oshiri.healthier.ui.notification;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -9,25 +9,25 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.oshiri.healthier.MainActivity;
-import com.oshiri.healthier.databinding.FragmentNotificacoesBinding;
+import com.oshiri.healthier.databinding.FragmentNotificationBinding;
 
-public class NotificacoesFragment extends Fragment {
 
-private FragmentNotificacoesBinding binding;
+public class NotificationFragment extends Fragment {
+
+    private FragmentNotificationBinding binding;
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
         NotificacoesViewModel dashboardViewModel =
                 new ViewModelProvider(this).get(NotificacoesViewModel.class);
 
-        binding = FragmentNotificacoesBinding.inflate(inflater, container, false);
+        binding = FragmentNotificationBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
         return root;
     }
 
-@Override
+    @Override
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;

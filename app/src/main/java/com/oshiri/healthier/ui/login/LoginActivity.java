@@ -16,9 +16,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.oshiri.healthier.R;
 import com.oshiri.healthier.databinding.FragmentLoginBinding;
-import com.oshiri.healthier.ui.cadastro.CadastroActivity;
-
-import java.util.Set;
+import com.oshiri.healthier.ui.cadastro.RegisterActivity;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -43,7 +41,7 @@ public class LoginActivity extends AppCompatActivity {
         ClickableSpan clickableSpan = new ClickableSpan() {
             @Override
             public void onClick(@NonNull View view) {
-                startActivity(new Intent(LoginActivity.this, CadastroActivity.class));
+                startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
             }
         };
         ss.setSpan(clickableSpan, REGISTER_TEXT.indexOf("Cadastre-se"), REGISTER_TEXT.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);

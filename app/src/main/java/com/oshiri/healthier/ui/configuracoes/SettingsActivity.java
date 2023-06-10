@@ -7,23 +7,23 @@ import android.view.View;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.oshiri.healthier.databinding.FragmentConfiguracoesBinding;
+import com.oshiri.healthier.databinding.FragmentSettingsBinding;
 import com.oshiri.healthier.ui.login.LoginActivity;
 
-public class ConfigurationActivity extends AppCompatActivity {
+public class SettingsActivity extends AppCompatActivity {
 
-    private FragmentConfiguracoesBinding binding;
+    private FragmentSettingsBinding binding;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getSupportActionBar().hide();
 
-        binding = FragmentConfiguracoesBinding.inflate(getLayoutInflater());
+        binding = FragmentSettingsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
         binding.signOut.setOnClickListener(logout);
     }
 
-    View.OnClickListener logout = view -> startActivity(new Intent(ConfigurationActivity.this, LoginActivity.class));
+    View.OnClickListener logout = view -> startActivity(new Intent(SettingsActivity.this, LoginActivity.class));
 }

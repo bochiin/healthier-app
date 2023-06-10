@@ -13,9 +13,9 @@
 
     <fragment
         android:id="@+id/navigation_notificacoes"
-        android:name="com.oshiri.healthier.ui.notificacoes.NotificacoesFragment"
+        android:name="com.oshiri.healthier.ui.notification.NotificationFragment"
         android:label="@string/titulo_notificacoes"
-        tools:layout="@layout/fragment_notificacoes" />
+        tools:layout="@layout/fragment_notification" />
 
     <fragment
         android:id="@+id/navigation_chat"

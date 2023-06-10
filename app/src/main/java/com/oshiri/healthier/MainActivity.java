@@ -15,7 +15,7 @@ import com.oshiri.healthier.data.health.HealthDataManager;
 import com.oshiri.healthier.databinding.ActivityMainBinding;
 import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
-import com.oshiri.healthier.ui.configuracoes.ConfigurationActivity;
+import com.oshiri.healthier.ui.configuracoes.SettingsActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -47,7 +47,7 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
-    View.OnClickListener expandMenu = view -> startActivity(new Intent(MainActivity.this, ConfigurationActivity.class));
+    View.OnClickListener expandMenu = view -> startActivity(new Intent(MainActivity.this, SettingsActivity.class));
 
 
 }

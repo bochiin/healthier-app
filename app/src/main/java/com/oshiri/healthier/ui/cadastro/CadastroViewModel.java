@@ -8,7 +8,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.google.android.material.snackbar.Snackbar;
-import com.oshiri.healthier.databinding.FragmentCadastroBinding;
+import com.oshiri.healthier.databinding.FragmentRegisterBinding;
 import com.oshiri.healthier.domain.exceptions.ValidationException;
 import com.oshiri.healthier.domain.useCases.RegisterUserUseCase;
 import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
@@ -32,7 +32,7 @@ public class CadastroViewModel extends ViewModel {
         return mText;
     }
 
-    public View.OnClickListener registerNewUser(FragmentCadastroBinding binding, Context context) {
+    public View.OnClickListener registerNewUser(FragmentRegisterBinding binding, Context context) {
         return view -> {
 
             String name = TextInputLayoutUtils.getValue(binding.name);
