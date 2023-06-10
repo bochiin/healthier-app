@@ -6,9 +6,11 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSerializationContext;
 import com.google.gson.JsonSerializer;
-import com.oshiri.healthier.domain.vo.ECGVO;
+import com.oshiri.healthier.domain.vo.health.ECGVO;
 import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
+import com.oshiri.healthier.domain.vo.health.SleepPeriodVO;
+import com.oshiri.healthier.domain.vo.health.WeightVO;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -24,10 +26,10 @@ import java.util.List;
 
 public abstract class BaseDataSource {
 
-//    public static final String BASE_URL = "http://192.168.0.106:8080/";
+    protected static final String BASE_URL = "http://192.168.0.106:8080/";
 //    public static final String BASE_URL = "http://192.168.15.9:8080/";
 
-    public static final String BASE_URL = "http://10.0.2.2:8080/";
+//    public static final String BASE_URL = "http://10.0.2.2:8080/";
 
     protected static HashMap<String, String> createBasicHeaderAuth(UserVO userVO) {
         HashMap<String, String> headers = new HashMap<>();
@@ -53,7 +55,7 @@ public abstract class BaseDataSource {
         }
     }
 
-    Gson gson = new GsonBuilder()
+    private static final Gson gson = new GsonBuilder()
             .setPrettyPrinting()
             .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
             .registerTypeAdapter(LocalTime.class, new LocalTimeAdapter())
@@ -62,6 +64,14 @@ public abstract class BaseDataSource {
 
     public JSONObject toJson(PatientVO patientVO) throws JSONException {
         return new JSONObject(gson.toJson(patientVO));
+    }
+
+    public JSONObject toJson(WeightVO weight) throws JSONException {
+        return new JSONObject(gson.toJson(weight));
+    }
+
+    public JSONObject toJson(SleepPeriodVO sleep) throws JSONException {
+        return new JSONObject(gson.toJson(sleep));
     }
 
     public JSONArray toJson(List<ECGVO> ecgvo) throws JSONException {

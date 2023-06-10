@@ -16,7 +16,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.oshiri.healthier.R;
 import com.oshiri.healthier.databinding.FragmentLoginBinding;
-import com.oshiri.healthier.ui.cadastro.RegisterActivity;
+import com.oshiri.healthier.ui.register.RegisterActivity;
 
 public class LoginActivity extends AppCompatActivity {
 

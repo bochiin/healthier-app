@@ -17,8 +17,7 @@ public class WeightFragment extends Fragment {
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        WeightViewModel weightViewModel =
-                new ViewModelProvider(this).get(WeightViewModel.class);
+        WeightViewModel weightViewModel = new ViewModelProvider(this).get(WeightViewModel.class);
 
         binding = FragmentWeightBinding.inflate(inflater, container, false);
         View root = binding.getRoot();

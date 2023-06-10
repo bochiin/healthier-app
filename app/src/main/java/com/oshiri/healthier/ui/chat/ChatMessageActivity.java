@@ -31,6 +31,7 @@ public class ChatMessageActivity extends AppCompatActivity {
     private ChatViewModel chatViewModel = new ChatViewModel();
 
     private RecyclerView messagesRecyclerView;
+    private ChatAdapter adapter;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -49,12 +50,25 @@ public class ChatMessageActivity extends AppCompatActivity {
         UserVO user = (UserVO) getIntent().getExtras().getSerializable(UserVO.ID_KEY);
         UserVO doctor = (UserVO) getIntent().getExtras().getSerializable(DoctorVO.ID_KEY);
 
-        messagesRecyclerView.setAdapter(new ChatAdapter(getApplicationContext(), new ArrayList<>(), user));
+        adapter = new ChatAdapter(getApplicationContext(), new ArrayList<>(), user);
+        messagesRecyclerView.setAdapter(adapter);
         backButton.setOnClickListener(view -> finish());
         sendMessageButton.setOnClickListener(chatViewModel.sendMessage(messageBox, user));
 
         binding.doctorName.setText(doctor.getName());
     }
 
+    @Override
+    public void onStart() {
+        super.onStart();
+        adapter.notifyDataSetChanged();
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        if(messagesRecyclerView!=null)
+            adapter.notifyDataSetChanged();
+    }
 
 }

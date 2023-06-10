@@ -15,7 +15,7 @@ import com.oshiri.healthier.data.health.HealthDataManager;
 import com.oshiri.healthier.databinding.ActivityMainBinding;
 import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
-import com.oshiri.healthier.ui.configuracoes.SettingsActivity;
+import com.oshiri.healthier.ui.settings.SettingsActivity;
 
 public class MainActivity extends AppCompatActivity {
 

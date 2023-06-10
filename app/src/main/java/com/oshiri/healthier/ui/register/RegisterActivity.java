@@ -1,4 +1,4 @@
-package com.oshiri.healthier.ui.cadastro;
+package com.oshiri.healthier.ui.register;
 
 import android.app.DatePickerDialog;
 import android.content.Context;
@@ -22,14 +22,13 @@ import com.oshiri.healthier.ui.login.LoginActivity;
 
 import java.util.Calendar;
 
-
 public class RegisterActivity extends AppCompatActivity {
 
     private FragmentRegisterBinding binding;
 
     private static final String LOGIN_TEXT = "Já tem uma conta? Realizar Login.";
 
-    private final CadastroViewModel cadastroViewModel = new CadastroViewModel();
+    private final RegisterViewModel registerViewModel = new RegisterViewModel();
 
     private static DatePickerDialog datePickerDialog;
 
@@ -58,7 +57,7 @@ public class RegisterActivity extends AppCompatActivity {
         textView.setMovementMethod(LinkMovementMethod.getInstance());
         textView.setHighlightColor(Color.TRANSPARENT);
 
-        binding.btnSave.setOnClickListener(cadastroViewModel.registerNewUser(binding, this));
+        binding.btnSave.setOnClickListener(registerViewModel.registerNewUser(binding, this));
     }
 
     public View.OnClickListener createDatePicker(Context context, EditText date){

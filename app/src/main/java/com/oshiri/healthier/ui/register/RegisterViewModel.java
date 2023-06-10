@@ -1,4 +1,4 @@
-package com.oshiri.healthier.ui.cadastro;
+package com.oshiri.healthier.ui.register;
 
 import android.content.Context;
 import android.view.View;
@@ -17,13 +17,13 @@ import com.oshiri.healthier.domain.vo.PatientVO;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-public class CadastroViewModel extends ViewModel {
+public class RegisterViewModel extends ViewModel {
 
     private final static DateTimeFormatter DATE_FORMATTER_BR = DateTimeFormatter.ofPattern("d/M/yyyy");
     private final MutableLiveData<String> mText;
     private final RegisterUserUseCase registerUserUseCase = new RegisterUserUseCase();
 
-    public CadastroViewModel() {
+    public RegisterViewModel() {
         mText = new MutableLiveData<>();
         mText.setValue("Cadastro fragment");
     }

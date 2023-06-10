@@ -1,4 +1,4 @@
-package com.oshiri.healthier.ui.configuracoes;
+package com.oshiri.healthier.ui.settings;
 
 import android.content.Intent;
 import android.os.Bundle;

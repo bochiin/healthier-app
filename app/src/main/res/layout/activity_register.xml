@@ -13,7 +13,7 @@
 
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/fragment"
-            android:name="com.oshiri.healthier.ui.cadastro.RegisterActivity"
+            android:name="com.oshiri.healthier.ui.register.RegisterActivity"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             tools:layout="@layout/fragment_register" />

@@ -17,7 +17,7 @@ import java.util.Map;
 
 public class ECGDataSource extends BaseDataSource {
 
-    public static final String URL_SAVE_RECORD = BASE_URL + "api/saveECGRecord";
+    private static final String URL_SAVE_RECORD = BASE_URL + "api/saveECGRecord";
 
     public void saveRecord(Context context, List<ECGVO> ecgRecords) throws JSONException {
         JSONArray jsonArray = toJson(ecgRecords);

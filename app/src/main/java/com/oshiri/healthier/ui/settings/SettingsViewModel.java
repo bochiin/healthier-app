@@ -1,4 +1,4 @@
-package com.oshiri.healthier.ui.configuracoes;
+package com.oshiri.healthier.ui.settings;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
