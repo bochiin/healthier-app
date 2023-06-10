@@ -2,7 +2,7 @@ package com.oshiri.healthier.data.health;
 
 import android.content.Context;
 
-import com.oshiri.healthier.domain.vo.ECGVO;
+import com.oshiri.healthier.domain.vo.health.ECGVO;
 import com.oshiri.healthier.domain.vo.PatientVO;
 
 import java.io.IOException;

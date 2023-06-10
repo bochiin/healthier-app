@@ -1,4 +1,4 @@
-package com.oshiri.healthier.domain.vo;
+package com.oshiri.healthier.domain.vo.health;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;

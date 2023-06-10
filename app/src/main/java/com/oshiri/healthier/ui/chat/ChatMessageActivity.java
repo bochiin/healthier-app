@@ -1,18 +1,35 @@
 package com.oshiri.healthier.ui.chat;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.oshiri.healthier.R;
 import com.oshiri.healthier.databinding.ActivityChatMessageBinding;
+import com.oshiri.healthier.domain.vo.MessageVO;
+import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
+import com.oshiri.healthier.ui.login.LoginViewModel;
+
+import java.time.LocalDateTime;
+import java.util.Date;
 
 public class ChatMessageActivity extends AppCompatActivity {
 
 
     private ActivityChatMessageBinding binding;
 
+    private ChatViewModel chatViewModel = new ChatViewModel();
+
+    private RecyclerView messagesRecyclerView;
+    private ImageButton sendMessageButton;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -21,11 +38,21 @@ public class ChatMessageActivity extends AppCompatActivity {
         getSupportActionBar().hide();
 
         ActivityChatMessageBinding binding = ActivityChatMessageBinding.inflate(getLayoutInflater());
+        messagesRecyclerView = findViewById(R.id.messages_recycler_view);
+        sendMessageButton = findViewById(R.id.button_send_message);
+
+        EditText messageBox = findViewById(R.id.getmessage);
+        PatientVO patient = (PatientVO) getIntent().getExtras().getSerializable(UserVO.ID_KEY);
+
         setContentView(binding.getRoot());
+
+        sendMessageButton.setOnClickListener(chatViewModel.sendMessage(messageBox, patient));
 
         UserVO user = (UserVO) getIntent().getExtras().getSerializable(UserVO.ID_KEY);
         UserVO doctor = (UserVO) getIntent().getExtras().getSerializable("DOCTOR");
 
         binding.doctorName.setText(doctor.getName());
     }
+
+
 }

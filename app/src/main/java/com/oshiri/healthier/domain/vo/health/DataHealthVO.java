@@ -1,6 +1,7 @@
-package com.oshiri.healthier.domain.vo;
+package com.oshiri.healthier.domain.vo.health;
 
 import com.google.gson.annotations.SerializedName;
+import com.oshiri.healthier.domain.vo.PatientVO;
 
 import java.time.LocalDateTime;
 

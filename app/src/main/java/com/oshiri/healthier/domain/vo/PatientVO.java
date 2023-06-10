@@ -1,5 +1,9 @@
 package com.oshiri.healthier.domain.vo;
 
+import com.oshiri.healthier.domain.vo.health.ECGVO;
+import com.oshiri.healthier.domain.vo.health.SleepPeriodVO;
+import com.oshiri.healthier.domain.vo.health.WeightVO;
+
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.List;

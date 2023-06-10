@@ -1,4 +1,6 @@
-package com.oshiri.healthier.domain.vo;
+package com.oshiri.healthier.domain.vo.health;
+
+import com.oshiri.healthier.domain.vo.PatientVO;
 
 import java.io.Serializable;
 import java.math.BigDecimal;

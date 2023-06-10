@@ -6,7 +6,7 @@ import com.android.volley.Request;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.oshiri.healthier.data.BaseDataSource;
 import com.oshiri.healthier.data.ConnectionClient;
-import com.oshiri.healthier.domain.vo.ECGVO;
+import com.oshiri.healthier.domain.vo.health.ECGVO;
 
 import org.json.JSONArray;
 import org.json.JSONException;
