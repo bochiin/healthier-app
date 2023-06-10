@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.oshiri.healthier.R;
 import com.oshiri.healthier.databinding.ActivityChatMessageBinding;
+import com.oshiri.healthier.domain.vo.DoctorVO;
 import com.oshiri.healthier.domain.vo.MessageVO;
 import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
@@ -49,7 +50,7 @@ public class ChatMessageActivity extends AppCompatActivity {
         sendMessageButton.setOnClickListener(chatViewModel.sendMessage(messageBox, patient));
 
         UserVO user = (UserVO) getIntent().getExtras().getSerializable(UserVO.ID_KEY);
-        UserVO doctor = (UserVO) getIntent().getExtras().getSerializable("DOCTOR");
+        UserVO doctor = (UserVO) getIntent().getExtras().getSerializable(DoctorVO.ID_KEY);
 
         binding.doctorName.setText(doctor.getName());
     }

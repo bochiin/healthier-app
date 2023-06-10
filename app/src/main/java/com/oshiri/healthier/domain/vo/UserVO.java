@@ -11,7 +11,7 @@ public abstract class UserVO implements Serializable {
     private String password;
     private String confirmPassword;
     private String token;
-    public static final String ID_KEY = "user";
+    public static final String ID_KEY = "USER";
 
     public UserVO(String name, String surname, String email, String password, String confirmPassword) {
         this.name = name;

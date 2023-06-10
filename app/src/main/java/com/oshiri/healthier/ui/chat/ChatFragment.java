@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.oshiri.healthier.databinding.FragmentChatBinding;
 import com.oshiri.healthier.domain.useCases.GetUsersUseCase;
+import com.oshiri.healthier.domain.vo.DoctorVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 
 public class ChatFragment extends Fragment {
@@ -36,7 +37,7 @@ public class ChatFragment extends Fragment {
             recyclerView.setLayoutManager(new LinearLayoutManager(context));
             recyclerView.setAdapter(new UsersAdapter(users, user -> {
                 Bundle bundle = new Bundle();
-                bundle.putSerializable("DOCTOR", user);
+                bundle.putSerializable(DoctorVO.ID_KEY, user);
                 bundle.putSerializable(UserVO.ID_KEY, userVO);
 
                 Intent intent = new Intent(root.getContext(), ChatMessageActivity.class);

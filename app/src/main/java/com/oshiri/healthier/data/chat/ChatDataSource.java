@@ -4,6 +4,6 @@ import com.oshiri.healthier.data.BaseDataSource;
 
 public class ChatDataSource extends BaseDataSource {
 
-    public static final String URL_CONSULT_USERS = BASE_URL + "api/sendMessage";
+    public static final String URL_SEND_MESSAGE = BASE_URL + "api/sendMessage";
 
 }
