@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModel;
 import com.oshiri.healthier.domain.useCases.SendMessageUseCase;
 import com.oshiri.healthier.domain.vo.MessageVO;
 import com.oshiri.healthier.domain.vo.PatientVO;
+import com.oshiri.healthier.domain.vo.UserVO;
 
 import java.time.LocalDateTime;
 
@@ -23,11 +24,11 @@ public class ChatViewModel extends ViewModel {
         mText.setValue("Chat fragment");
     }
     
-    public View.OnClickListener sendMessage(EditText messageBox, PatientVO patient) {
+    public View.OnClickListener sendMessage(EditText messageBox, UserVO user) {
         return view -> {
             String contentMessage = messageBox.getText().toString();
             if (!contentMessage.isEmpty()) {
-                sendMessageUseCase.invoke(contentMessage, patient);
+                sendMessageUseCase.invoke(contentMessage, user);
                 messageBox.setText(null);
             }
         };

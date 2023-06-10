@@ -31,8 +31,7 @@ public class RegisterActivity extends AppCompatActivity {
 
     private final CadastroViewModel cadastroViewModel = new CadastroViewModel();
 
-    EditText dateOfBirthField;
-    DatePickerDialog datePickerDialog;
+    private static DatePickerDialog datePickerDialog;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -42,8 +41,8 @@ public class RegisterActivity extends AppCompatActivity {
         binding = FragmentRegisterBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        dateOfBirthField = findViewById(R.id.dateOfBirthField);
-        dateOfBirthField .setOnClickListener(this.createDatePicker(this, dateOfBirthField));
+        EditText dateOfBirthField = findViewById(R.id.dateOfBirthField);
+        dateOfBirthField.setOnClickListener(this.createDatePicker(this, dateOfBirthField));
 
         SpannableString ss = new SpannableString(LOGIN_TEXT);
         ClickableSpan clickableSpan = new ClickableSpan() {
@@ -70,8 +69,8 @@ public class RegisterActivity extends AppCompatActivity {
             int mDay = c.get(Calendar.DAY_OF_MONTH);
 
             datePickerDialog = new DatePickerDialog(context,
-                    (view, year, monthOfYear, dayOfMonth) ->
-                            date.setText(dayOfMonth + "/" + (monthOfYear + 1) + "/" + year), mYear, mMonth, mDay);
+                    (view, year, monthOfYear, dayOfMonth) -> date.setText(dayOfMonth + "/" + (monthOfYear + 1) + "/" + year),
+                    mYear, mMonth, mDay);
             datePickerDialog.show();
         };
     }

@@ -24,7 +24,7 @@
             android:layout_height="?attr/actionBarSize"
             android:layout_marginTop="0dp"
             android:background="@color/blue_2"
-            android:id="@+id/toolbarofspecificchat">
+            android:id="@+id/toolbar_chat">
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -32,20 +32,20 @@
                 android:gravity="center_vertical">
 
                 <ImageButton
+                    android:id="@+id/back_button_chat"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:id="@+id/backbuttonofspecificchat"
                     android:background="@android:color/transparent"
                     android:src="@drawable/ic_arrow_left"
                     android:layout_centerVertical="true"
                     app:tint="@color/white" />
 
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/user_icon"
                     android:layout_width="35dp"
                     android:layout_height="35dp"
-                    android:id="@+id/cardviewofspeficuser"
                     android:layout_marginLeft="5dp"
-                    android:layout_toRightOf="@id/backbuttonofspecificchat"
+                    android:layout_toRightOf="@id/back_button_chat"
                     android:layout_centerVertical="true"
                     app:cardCornerRadius="35dp">
 
@@ -53,7 +53,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:src="@drawable/ic_user_default"
-                        android:id="@+id/specificuserimageinimageview"
                         android:scaleType="centerCrop"/>
 
                 </androidx.cardview.widget.CardView>
@@ -62,7 +61,7 @@
                     android:id="@+id/name_user"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_toRightOf="@id/cardviewofspeficuser"
+                    android:layout_toRightOf="@id/user_icon"
                     android:layout_marginLeft="10dp"
                     android:layout_centerVertical="true"
                     android:text="Nome médico"
@@ -78,13 +77,14 @@
             android:id="@+id/messages_recycler_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_above="@id/getmessage"
-            android:layout_below="@id/toolbarofspecificchat"
+            android:layout_above="@id/message_box"
+            android:layout_below="@id/toolbar_chat"
             android:padding="5dp">
 
         </androidx.recyclerview.widget.RecyclerView>
 
         <EditText
+            android:id="@+id/message_box"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:hint="Type a message"
@@ -95,13 +95,12 @@
             android:background="@color/gray"
             android:textAlignment="textStart"
             android:layout_alignParentBottom="true"
-            android:layout_marginEnd="55dp"
-            android:id="@+id/getmessage" />
+            android:layout_marginEnd="55dp" />
 
         <androidx.cardview.widget.CardView
             android:layout_width="50dp"
             android:layout_height="45dp"
-            android:layout_toEndOf="@id/getmessage"
+            android:layout_toEndOf="@id/message_box"
             android:layout_marginStart="-50dp"
             android:layout_marginBottom="8dp"
             android:layout_alignParentBottom="true"

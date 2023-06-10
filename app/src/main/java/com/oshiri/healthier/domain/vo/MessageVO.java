@@ -15,4 +15,28 @@ public class MessageVO {
         this.timeSent = timeSent;
         this.userSent = userSent;
     }
+
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public LocalDateTime getTimeSent() {
+        return timeSent;
+    }
+
+    public void setTimeSent(LocalDateTime timeSent) {
+        this.timeSent = timeSent;
+    }
+
+    public UserVO getUserSent() {
+        return userSent;
+    }
+
+    public void setUserSent(UserVO userSent) {
+        this.userSent = userSent;
+    }
 }
