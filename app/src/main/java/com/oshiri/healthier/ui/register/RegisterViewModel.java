@@ -15,11 +15,9 @@ import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
 import com.oshiri.healthier.domain.vo.PatientVO;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 
 public class RegisterViewModel extends ViewModel {
 
-    private final static DateTimeFormatter DATE_FORMATTER_BR = DateTimeFormatter.ofPattern("d/M/yyyy");
     private final MutableLiveData<String> mText;
     private final RegisterUserUseCase registerUserUseCase = new RegisterUserUseCase();
 
@@ -40,7 +38,7 @@ public class RegisterViewModel extends ViewModel {
             String email = TextInputLayoutUtils.getValue(binding.email);
             String password = TextInputLayoutUtils.getValue(binding.password);
             String confirmPassword = TextInputLayoutUtils.getValue(binding.confirmPassword);
-            LocalDate dateOfBirth = LocalDate.parse(TextInputLayoutUtils.getValue(binding.dateOfBirthField), DATE_FORMATTER_BR);
+            LocalDate dateOfBirth = TextInputLayoutUtils.getLocalDate(binding.dateOfBirthField);
 
             PatientVO patientVO = new PatientVO(name, surname, email, password, confirmPassword, dateOfBirth);
 

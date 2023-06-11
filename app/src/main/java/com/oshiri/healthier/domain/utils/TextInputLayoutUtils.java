@@ -6,7 +6,13 @@ import android.widget.EditText;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class TextInputLayoutUtils {
+
+    private final static DateTimeFormatter DATE_FORMATTER_BR = DateTimeFormatter.ofPattern("d/M/yyyy");
 
     public static String getValue(TextInputLayout inputLayout) {
         EditText editText = inputLayout.getEditText();
@@ -24,6 +30,14 @@ public class TextInputLayoutUtils {
             return "";
 
         return editText.toString();
+    }
+
+    public static LocalDateTime getLocalDateTime(TextInputEditText inputLayout){
+        return LocalDateTime.parse(TextInputLayoutUtils.getValue(inputLayout), DATE_FORMATTER_BR);
+    }
+
+    public static LocalDate getLocalDate(TextInputEditText inputLayout){
+        return LocalDate.parse(TextInputLayoutUtils.getValue(inputLayout), DATE_FORMATTER_BR);
     }
 
 }

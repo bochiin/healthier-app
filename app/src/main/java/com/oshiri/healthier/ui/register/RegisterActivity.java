@@ -1,7 +1,5 @@
 package com.oshiri.healthier.ui.register;
 
-import android.app.DatePickerDialog;
-import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -18,9 +16,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.oshiri.healthier.R;
 import com.oshiri.healthier.databinding.FragmentRegisterBinding;
+import com.oshiri.healthier.ui.UtilsViewModel;
 import com.oshiri.healthier.ui.login.LoginActivity;
-
-import java.util.Calendar;
 
 public class RegisterActivity extends AppCompatActivity {
 
@@ -29,8 +26,6 @@ public class RegisterActivity extends AppCompatActivity {
     private static final String LOGIN_TEXT = "Já tem uma conta? Realizar Login.";
 
     private final RegisterViewModel registerViewModel = new RegisterViewModel();
-
-    private static DatePickerDialog datePickerDialog;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -41,7 +36,7 @@ public class RegisterActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         EditText dateOfBirthField = findViewById(R.id.dateOfBirthField);
-        dateOfBirthField.setOnClickListener(this.createDatePicker(this, dateOfBirthField));
+        dateOfBirthField.setOnClickListener(UtilsViewModel.openDatePicker(dateOfBirthField, "Insira sua data de nascimento", this));
 
         SpannableString ss = new SpannableString(LOGIN_TEXT);
         ClickableSpan clickableSpan = new ClickableSpan() {
@@ -58,20 +53,6 @@ public class RegisterActivity extends AppCompatActivity {
         textView.setHighlightColor(Color.TRANSPARENT);
 
         binding.btnSave.setOnClickListener(registerViewModel.registerNewUser(binding, this));
-    }
-
-    public View.OnClickListener createDatePicker(Context context, EditText date){
-        return v -> {
-            final Calendar c = Calendar.getInstance();
-            int mYear = c.get(Calendar.YEAR);
-            int mMonth = c.get(Calendar.MONTH);
-            int mDay = c.get(Calendar.DAY_OF_MONTH);
-
-            datePickerDialog = new DatePickerDialog(context,
-                    (view, year, monthOfYear, dayOfMonth) -> date.setText(dayOfMonth + "/" + (monthOfYear + 1) + "/" + year),
-                    mYear, mMonth, mDay);
-            datePickerDialog.show();
-        };
     }
 
 }

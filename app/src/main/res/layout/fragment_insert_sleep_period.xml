@@ -23,7 +23,6 @@
             android:layout_marginTop="10dp"
             android:text="Adicionar novo período de sono"
             android:textAlignment="center"
-
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -53,6 +52,7 @@
                 android:id="@+id/date_sleep_end_field"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:inputType="datetime"
                 android:textSize="12sp"/>
 
         </com.google.android.material.textfield.TextInputLayout>

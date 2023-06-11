@@ -15,6 +15,8 @@ import com.google.android.material.card.MaterialCardView;
 import com.oshiri.healthier.MainActivity;
 import com.oshiri.healthier.R;
 import com.oshiri.healthier.databinding.FragmentHomeBinding;
+import com.oshiri.healthier.domain.vo.PatientVO;
+import com.oshiri.healthier.domain.vo.UserVO;
 import com.oshiri.healthier.ui.sleepPeriod.SleepPeriodActivity;
 import com.oshiri.healthier.ui.weight.WeightActivity;
 
@@ -28,11 +30,23 @@ public class HomeFragment extends Fragment {
 
         HomeViewModel homeViewModel = new ViewModelProvider(this).get(HomeViewModel.class);
         Context context = requireActivity().getApplicationContext();
+        Bundle extras = getActivity().getIntent().getExtras();
 
         binding = FragmentHomeBinding.inflate(inflater, container, false);
 
-        binding.cardViewWeight.setOnClickListener(v -> startActivity(new Intent(context, WeightActivity.class)));
-        binding.cardViewSleepPeriod.setOnClickListener(v -> startActivity(new Intent(context, SleepPeriodActivity.class)));
+        binding.cardViewWeight.setOnClickListener(v -> {
+            Intent intent = new Intent(context, WeightActivity.class);
+            intent.putExtras(extras);
+
+            startActivity(intent);
+        });
+
+        binding.cardViewSleepPeriod.setOnClickListener(v -> {
+            Intent intent = new Intent(context, SleepPeriodActivity.class);
+            intent.putExtras(extras);
+
+            startActivity(intent);
+        });
 
         View root = binding.getRoot();
 

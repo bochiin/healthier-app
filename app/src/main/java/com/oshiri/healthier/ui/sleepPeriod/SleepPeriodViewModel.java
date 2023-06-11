@@ -1,19 +1,47 @@
 package com.oshiri.healthier.ui.sleepPeriod;
 
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
+import android.content.Context;
+import android.view.View;
+
+import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModel;
+
+import com.oshiri.healthier.R;
+import com.oshiri.healthier.databinding.FragmentInsertSleepPeriodBinding;
+import com.oshiri.healthier.domain.useCases.SaveSleepPeriodUseCase;
+import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
+import com.oshiri.healthier.domain.vo.PatientVO;
+import com.oshiri.healthier.domain.vo.health.SleepPeriodVO;
+
+import org.json.JSONException;
+
+import java.time.LocalDateTime;
 
 public class SleepPeriodViewModel extends ViewModel {
 
-    private final MutableLiveData<String> mText;
+    private final SaveSleepPeriodUseCase sleepPeriodUseCase = new SaveSleepPeriodUseCase();
 
-    public SleepPeriodViewModel() {
-        mText = new MutableLiveData<>();
-        mText.setValue("Sleep Period fragment");
+    public View.OnClickListener goToInsertSleepPeriodFragment(FragmentActivity fragmentActivity) {
+        return view -> {
+            InsertSleepPeriodFragment nextFrag = new InsertSleepPeriodFragment();
+            fragmentActivity.getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.fragment_sleep_period, nextFrag, "findSleepPeriodFragment")
+                    .addToBackStack(null)
+                    .commit();
+        };
     }
 
-    public LiveData<String> getText() {
-        return mText;
+    public View.OnClickListener saveSleepPeriodRecord(FragmentInsertSleepPeriodBinding binding, Context context, PatientVO patientVO){
+        return view -> {
+            try {
+                LocalDateTime dateSleepStartField = TextInputLayoutUtils.getLocalDateTime(binding.dateSleepStartField);
+                LocalDateTime dateSleepEndField = TextInputLayoutUtils.getLocalDateTime(binding.dateSleepEndField);
+
+                sleepPeriodUseCase.invoke(context, new SleepPeriodVO(dateSleepStartField, dateSleepEndField, LocalDateTime.now(), patientVO));
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
+        };
     }
+    
 }
