@@ -1,5 +1,6 @@
 package com.oshiri.healthier.data;
 
+import com.android.volley.VolleyError;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -17,6 +18,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.lang.reflect.Type;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -76,6 +78,11 @@ public abstract class BaseDataSource {
 
     public JSONArray toJson(List<ECGVO> ecgvo) throws JSONException {
         return new JSONArray(gson.toJson(ecgvo));
+    }
+
+    protected static String getErrorRequestMessage(VolleyError error, String msgDefault) {
+        String msgError = new String(error.networkResponse.data, StandardCharsets.UTF_8);
+        return msgError.isBlank() ? msgDefault : msgError;
     }
 
 }
