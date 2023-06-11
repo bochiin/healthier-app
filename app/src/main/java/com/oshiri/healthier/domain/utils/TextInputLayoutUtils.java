@@ -13,6 +13,7 @@ import java.time.format.DateTimeFormatter;
 public class TextInputLayoutUtils {
 
     private final static DateTimeFormatter DATE_FORMATTER_BR = DateTimeFormatter.ofPattern("d/M/yyyy");
+    private final static DateTimeFormatter DATE_TIME_FORMATTER_BR = DateTimeFormatter.ofPattern("d/M/yyyy H:mm");
 
     public static String getValue(TextInputLayout inputLayout) {
         EditText editText = inputLayout.getEditText();
@@ -33,7 +34,7 @@ public class TextInputLayoutUtils {
     }
 
     public static LocalDateTime getLocalDateTime(TextInputEditText inputLayout){
-        return LocalDateTime.parse(TextInputLayoutUtils.getValue(inputLayout), DATE_FORMATTER_BR);
+        return LocalDateTime.parse(TextInputLayoutUtils.getValue(inputLayout), DATE_TIME_FORMATTER_BR);
     }
 
     public static LocalDate getLocalDate(TextInputEditText inputLayout){

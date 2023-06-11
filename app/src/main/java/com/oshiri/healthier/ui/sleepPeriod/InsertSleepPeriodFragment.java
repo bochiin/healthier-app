@@ -27,8 +27,8 @@ public class InsertSleepPeriodFragment extends Fragment {
 
         Context context = requireActivity().getApplicationContext();
         binding.btnSaveSleep.setOnClickListener(sleepPeriodViewModel.saveSleepPeriodRecord(binding, context, patientVO));
-        binding.dateSleepEndField.setOnClickListener(UtilsViewModel.openDatePicker(binding.dateSleepEndField, "Insira data de início", requireActivity()));
-        binding.dateSleepStartField.setOnClickListener(UtilsViewModel.openDatePicker(binding.dateSleepStartField, "Insira data de fim", requireActivity()));
+        binding.dateSleepEndField.setOnClickListener(UtilsViewModel.openDateTimePicker(binding.dateSleepEndField, "Insira data de início", requireActivity()));
+        binding.dateSleepStartField.setOnClickListener(UtilsViewModel.openDateTimePicker(binding.dateSleepStartField, "Insira data de fim", requireActivity()));
 
         return binding.getRoot();
     }

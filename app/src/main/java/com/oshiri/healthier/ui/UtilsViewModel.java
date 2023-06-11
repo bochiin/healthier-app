@@ -42,17 +42,20 @@ public class UtilsViewModel {
                 MaterialTimePicker timePicker = new MaterialTimePicker.Builder().build();
 
                 timePicker.addOnPositiveButtonClickListener(timeSelected -> {
-                    LocalDateTime dateTime = LocalDateTime.parse(date.getText(), DATE_TIME_FORMATTER_BR);
-                    dateTime.withHour(timePicker.getHour());
-                    dateTime.withMinute(timePicker.getMinute());
+                    LocalDateTime dateTime = LocalDateTime.parse(date.getText(), DATE_TIME_FORMATTER_BR)
+                            .withHour(timePicker.getHour())
+                            .withMinute(timePicker.getMinute());
+
                     date.setText(dateTime.format(DATE_TIME_FORMATTER_BR));
                 });
+
+                timePicker.show(activity.getSupportFragmentManager(), "tagTime");
             });
 
-            datePickerDialog.showNow(activity.getSupportFragmentManager(), "tag");
+            datePickerDialog.showNow(activity.getSupportFragmentManager(), "tagDate");
         };
     }
 
-    private final static DateTimeFormatter DATE_TIME_FORMATTER_BR = DateTimeFormatter.ofPattern("d/M/yyyy HH::mm::ss");
+    private final static DateTimeFormatter DATE_TIME_FORMATTER_BR = DateTimeFormatter.ofPattern("d/M/yyyy H:mm");
 
 }
