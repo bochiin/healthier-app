@@ -10,20 +10,20 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.oshiri.healthier.databinding.ActivityMainBinding;
+import com.oshiri.healthier.databinding.ActivitySleepPeriodBinding;
+import com.oshiri.healthier.databinding.FragmentRegisterBinding;
 import com.oshiri.healthier.databinding.FragmentSleepPeriodBinding;
 
 public class SleepPeriodActivity extends AppCompatActivity {
 
-    private FragmentSleepPeriodBinding binding;
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getSupportActionBar().hide();
 
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-
-        SleepPeriodViewModel sleepPeriodViewModel = new ViewModelProvider(this).get(SleepPeriodViewModel.class);
-
-        binding = FragmentSleepPeriodBinding.inflate(inflater, container, false);
-        View root = binding.getRoot();
-
-        return root;
+        ActivitySleepPeriodBinding binding = ActivitySleepPeriodBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
     }
 
 }

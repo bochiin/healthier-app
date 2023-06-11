@@ -9,22 +9,21 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.oshiri.healthier.databinding.ActivitySleepPeriodBinding;
+import com.oshiri.healthier.databinding.ActivityWeightBinding;
 import com.oshiri.healthier.databinding.FragmentSleepPeriodBinding;
 import com.oshiri.healthier.databinding.FragmentWeightBinding;
 import com.oshiri.healthier.ui.sleepPeriod.SleepPeriodViewModel;
 
 public class WeightActivity extends AppCompatActivity {
 
-    private FragmentWeightBinding binding;
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getSupportActionBar().hide();
 
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-
-        WeightViewModel sleepPeriodViewModel = new ViewModelProvider(this).get(WeightViewModel.class);
-
-        binding = FragmentWeightBinding.inflate(inflater, container, false);
-        View root = binding.getRoot();
-
-        return root;
+        ActivityWeightBinding binding = ActivityWeightBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
     }
 
 }

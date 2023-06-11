@@ -4,15 +4,17 @@
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
 
-    tools:context=".ui.weight.WeightActivity"
+    android:id="@+id/fragment_insert_weight"
+    tools:context=".ui.weight.WeightFragment"
 
+    android:background="@color/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <LinearLayout
         android:padding="30dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical">
 
         <TextView
