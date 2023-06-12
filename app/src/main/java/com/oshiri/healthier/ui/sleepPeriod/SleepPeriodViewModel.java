@@ -7,6 +7,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModel;
 
 import com.oshiri.healthier.R;
+import com.oshiri.healthier.data.health.SleepPeriodCallback;
 import com.oshiri.healthier.databinding.FragmentInsertSleepPeriodBinding;
 import com.oshiri.healthier.domain.useCases.SaveSleepPeriodUseCase;
 import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
@@ -20,6 +21,8 @@ import java.time.LocalDateTime;
 public class SleepPeriodViewModel extends ViewModel {
 
     private final SaveSleepPeriodUseCase sleepPeriodUseCase = new SaveSleepPeriodUseCase();
+
+    private final GetSleepPeriodUseCase getSleepPeriodUseCase = new GetSleepPeriodUseCase();
 
     public View.OnClickListener goToInsertSleepPeriodFragment(FragmentActivity fragmentActivity) {
         return view -> {
@@ -43,5 +46,8 @@ public class SleepPeriodViewModel extends ViewModel {
             }
         };
     }
-    
+
+    public void getDataPeriods(Context context, View view, PatientVO userVO, SleepPeriodCallback sleepPeriodCallback) {
+        getSleepPeriodUseCase.invoke(context, view, userVO, sleepPeriodCallback);
+    }
 }

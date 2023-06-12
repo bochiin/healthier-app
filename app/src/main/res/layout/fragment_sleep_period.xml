@@ -35,21 +35,20 @@
                 android:layout_marginVertical="10dp"
                 android:layout_marginHorizontal="20dp">
 
-                <ImageView
-                    android:layout_width="350dp"
-                    android:layout_height="350dp"
-                    android:layout_row="0"
-                    android:layout_column="0"
-                    android:layout_gravity="center"
 
-                    app:srcCompat="@drawable/ic_sleep" />
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/sleepChart"
+                    android:layout_width="379dp"
+                    android:layout_height="231dp" />
+
+
 
             </com.google.android.material.card.MaterialCardView>
 
             <Button
                 android:id="@+id/btn_add_sleep_period"
                 style="@style/Widget.Material3.Button"
-                android:layout_width="match_parent"
+                android:layout_width="348dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="36dp"
                 android:backgroundTint="@color/blue_1"
