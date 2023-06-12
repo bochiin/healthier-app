@@ -14,19 +14,24 @@ import com.github.mikephil.charting.components.XAxis;
 import com.github.mikephil.charting.data.BarData;
 import com.github.mikephil.charting.data.BarDataSet;
 import com.github.mikephil.charting.data.BarEntry;
+import com.github.mikephil.charting.formatter.IAxisValueFormatter;
+import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
 import com.github.mikephil.charting.formatter.ValueFormatter;
 import com.oshiri.healthier.databinding.FragmentSleepPeriodBinding;
 import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 import com.oshiri.healthier.domain.vo.health.SleepPeriodVO;
 
+import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Date;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 public class SleepPeriodFragment extends Fragment {
@@ -56,38 +61,37 @@ public class SleepPeriodFragment extends Fragment {
 
                 long l = periodo.getDateStart().atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
 
-                LocalDate date = Instant.ofEpochMilli(l).atZone(ZoneId.systemDefault()).toLocalDate();
-
-                System.out.println("Milisegundos Valores: " + l);
-                System.out.println(date.toString());
-
-                entries.add(new BarEntry(l, hourSleep));
+                entries.add(new BarEntry(TimeUnit.MILLISECONDS.toDays(l), hourSleep));
             }
 
             BarDataSet barDataSet = new BarDataSet(entries, "Horas dormidas");
             BarData barData = new BarData(barDataSet);
 
-            barchart.getXAxis().setValueFormatter(new ValueFormatter() {
+            barchart.getXAxis().setPosition(XAxis.XAxisPosition.BOTTOM);
+            barchart.getXAxis().setValueFormatter(new IndexAxisValueFormatter() {
                 @Override
                 public String getFormattedValue(float value) {
-                    System.out.println("Milisegundos: " + (long) value);
 
-                    LocalDate date = Instant.ofEpochMilli((long) value).atZone(ZoneId.systemDefault()).toLocalDate();
+                    // Convert float value to date string
+                    // Convert from days back to milliseconds to format time  to show to the user
+                    long emissionsMilliSince1970Time = TimeUnit.DAYS.toMillis((long) value);
 
-                    return date.toString();
+                    // Show time in local version
+                    Date timeMilliseconds = new Date(emissionsMilliSince1970Time);
+
+                    SimpleDateFormat dateTimeFormat = new SimpleDateFormat("yyyy-MM-dd");
+
+                    return dateTimeFormat.format(timeMilliseconds);
                 }
             });
-            
-            barchart.getXAxis().setPosition(XAxis.XAxisPosition.BOTTOM);
-            barchart.getXAxis().setDrawGridLines(false);
-            barchart.getXAxis().setGranularityEnabled(true);
-            barchart.getXAxis().setGranularity(1f);
 
+            barchart.getXAxis().setGranularity(1F);
+            barchart.getXAxis().setGranularityEnabled(true);
+            barchart.getXAxis().setDrawGridLines(false);
             barchart.setData(barData);
+
             barchart.invalidate();
         });
-
-
 
         binding.btnAddSleepPeriod.setOnClickListener(sleepPeriodViewModel.goToInsertSleepPeriodFragment(requireActivity()));
 
