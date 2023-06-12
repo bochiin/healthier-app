@@ -15,6 +15,10 @@ import java.time.format.DateTimeFormatter;
 
 public class UtilsViewModel {
 
+    private final static DateTimeFormatter DATE_TIME_FORMATTER_BR = DateTimeFormatter.ofPattern("d/M/yyyy H:mm");
+    private final static DateTimeFormatter DATE_FORMATTER_BR = DateTimeFormatter.ofPattern("d/M/yyyy");
+
+
     public static View.OnClickListener openDatePicker(EditText date, String titleText, FragmentActivity activity){
         return v -> {
             MaterialDatePicker<Long> datePickerDialog = MaterialDatePicker.Builder.datePicker()
@@ -23,7 +27,7 @@ public class UtilsViewModel {
                     .build();
 
             datePickerDialog.addOnPositiveButtonClickListener(selection ->
-                    date.setText(LocalDateTime.ofInstant(Instant.ofEpochMilli(selection), ZoneOffset.UTC).format(DATE_TIME_FORMATTER_BR))
+                    date.setText(LocalDateTime.ofInstant(Instant.ofEpochMilli(selection), ZoneOffset.UTC).format(DATE_FORMATTER_BR))
             );
 
             datePickerDialog.showNow(activity.getSupportFragmentManager(), "tag");
@@ -55,7 +59,5 @@ public class UtilsViewModel {
             datePickerDialog.showNow(activity.getSupportFragmentManager(), "tagDate");
         };
     }
-
-    private final static DateTimeFormatter DATE_TIME_FORMATTER_BR = DateTimeFormatter.ofPattern("d/M/yyyy H:mm");
 
 }

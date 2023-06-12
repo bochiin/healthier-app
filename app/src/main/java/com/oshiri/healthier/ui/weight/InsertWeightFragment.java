@@ -20,7 +20,7 @@ public class InsertWeightFragment extends Fragment {
     private FragmentInsertWeightBinding binding;
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        PatientVO patientVO = (PatientVO) savedInstanceState.getSerializable(UserVO.ID_KEY);
+        PatientVO patientVO = (PatientVO) getActivity().getIntent().getExtras().get(UserVO.ID_KEY);
         WeightViewModel weightViewModel = new ViewModelProvider(this).get(WeightViewModel.class);
 
         binding = FragmentInsertWeightBinding.inflate(inflater, container, false);
