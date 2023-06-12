@@ -88,8 +88,16 @@ public class SleepPeriodFragment extends Fragment {
             barchart.getXAxis().setGranularity(1F);
             barchart.getXAxis().setGranularityEnabled(true);
             barchart.getXAxis().setDrawGridLines(false);
-            barchart.setData(barData);
+            barchart.getAxisRight().setDrawLabels(false);
 
+            barchart.getAxisLeft().setValueFormatter(new ValueFormatter() {
+                @Override
+                public String getFormattedValue(float value) {
+                    return String.valueOf((int) Math.floor(value));
+                }
+            });
+            barchart.setData(barData);
+            barchart.getDescription().setEnabled(false);
             barchart.invalidate();
         });
 
