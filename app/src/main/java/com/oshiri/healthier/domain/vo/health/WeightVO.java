@@ -14,4 +14,12 @@ public class WeightVO extends DataHealthVO implements Serializable {
         setDate(date);
         setPatientVO(patientVO);
     }
+
+    public Double getKilograms() {
+        return kilograms;
+    }
+
+    public void setKilograms(Double kilograms) {
+        this.kilograms = kilograms;
+    }
 }

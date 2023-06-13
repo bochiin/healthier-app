@@ -1,4 +1,4 @@
-package com.oshiri.healthier.ui.sleepPeriod;
+package com.oshiri.healthier.domain.useCases;
 
 import android.content.Context;
 import android.view.View;

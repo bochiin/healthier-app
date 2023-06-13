@@ -59,7 +59,7 @@ public class HealthDataManager {
 //                    return;
 //                }
 
-                handlerRefreshData.postDelayed(this, TimeUnit.SECONDS.toMillis(10));
+                handlerRefreshData.postDelayed(this, TimeUnit.MINUTES.toMillis(5));
             }
         };
 

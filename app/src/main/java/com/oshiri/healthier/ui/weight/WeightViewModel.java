@@ -7,7 +7,9 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModel;
 
 import com.oshiri.healthier.R;
+import com.oshiri.healthier.data.health.WeightCallback;
 import com.oshiri.healthier.databinding.FragmentInsertWeightBinding;
+import com.oshiri.healthier.domain.useCases.GetWeightUseCase;
 import com.oshiri.healthier.domain.useCases.SaveWeightUseCase;
 import com.oshiri.healthier.domain.utils.TextInputLayoutUtils;
 import com.oshiri.healthier.domain.vo.PatientVO;
@@ -21,6 +23,7 @@ import java.time.LocalTime;
 public class WeightViewModel extends ViewModel {
 
     private final SaveWeightUseCase saveWeightUseCase = new SaveWeightUseCase();
+    private final GetWeightUseCase getWeightUseCase = new GetWeightUseCase();
 
     public View.OnClickListener goToInsertWeightFragment(FragmentActivity fragmentActivity) {
         return view -> {
@@ -43,6 +46,10 @@ public class WeightViewModel extends ViewModel {
                 throw new RuntimeException(e);
             }
         };
+    }
+
+    public void getDataWeight(Context context, View view, PatientVO userVO, WeightCallback weightCallback) {
+        getWeightUseCase.invoke(context, view, userVO, weightCallback);
     }
 
 }

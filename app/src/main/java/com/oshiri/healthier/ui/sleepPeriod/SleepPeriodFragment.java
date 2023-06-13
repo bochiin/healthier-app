@@ -14,7 +14,6 @@ import com.github.mikephil.charting.components.XAxis;
 import com.github.mikephil.charting.data.BarData;
 import com.github.mikephil.charting.data.BarDataSet;
 import com.github.mikephil.charting.data.BarEntry;
-import com.github.mikephil.charting.formatter.IAxisValueFormatter;
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
 import com.github.mikephil.charting.formatter.ValueFormatter;
 import com.oshiri.healthier.databinding.FragmentSleepPeriodBinding;
@@ -23,8 +22,6 @@ import com.oshiri.healthier.domain.vo.UserVO;
 import com.oshiri.healthier.domain.vo.health.SleepPeriodVO;
 
 import java.text.SimpleDateFormat;
-import java.time.Instant;
-import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -79,7 +76,7 @@ public class SleepPeriodFragment extends Fragment {
                     // Show time in local version
                     Date timeMilliseconds = new Date(emissionsMilliSince1970Time);
 
-                    SimpleDateFormat dateTimeFormat = new SimpleDateFormat("yyyy-MM-dd");
+                    SimpleDateFormat dateTimeFormat = new SimpleDateFormat("d/M/yyyy");
 
                     return dateTimeFormat.format(timeMilliseconds);
                 }

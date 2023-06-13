@@ -10,9 +10,9 @@ import java.time.LocalTime;
 public class ECGVO extends DataHealthVO implements Serializable {
 
     private BigDecimal rate;
-    private LocalTime time;
+    private long time;
 
-    public ECGVO(PatientVO patientVO, BigDecimal rate, LocalTime time, LocalDateTime date) {
+    public ECGVO(PatientVO patientVO, BigDecimal rate, long time, LocalDateTime date) {
         this.rate = rate;
         this.time = time;
         setPatientVO(patientVO);
@@ -27,11 +27,11 @@ public class ECGVO extends DataHealthVO implements Serializable {
         this.rate = rate;
     }
 
-    public LocalTime getTime() {
+    public long getTime() {
         return time;
     }
 
-    public void setTime(LocalTime time) {
+    public void setTime(long time) {
         this.time = time;
     }
 }
