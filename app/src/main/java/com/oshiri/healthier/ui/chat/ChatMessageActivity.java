@@ -2,6 +2,7 @@ package com.oshiri.healthier.ui.chat;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.EditText;
 import android.widget.ImageButton;
 
@@ -20,6 +21,9 @@ import com.oshiri.healthier.domain.vo.UserVO;
 import java.util.ArrayList;
 import java.util.List;
 
+import ua.naiksoftware.stomp.Stomp;
+import ua.naiksoftware.stomp.StompClient;
+
 public class ChatMessageActivity extends AppCompatActivity {
 
 
@@ -27,6 +31,8 @@ public class ChatMessageActivity extends AppCompatActivity {
 
     private RecyclerView messagesRecyclerView;
     private ChatAdapter adapter;
+
+    private StompClient mStompClient;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -55,9 +61,18 @@ public class ChatMessageActivity extends AppCompatActivity {
         messagesRecyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         backButton.setOnClickListener(view -> finish());
-        sendMessageButton.setOnClickListener(chatViewModel.sendMessage(messageBox, user, adapter, binding.getRoot(), context, messages));
 
         binding.doctorName.setText(doctor.getName());
+
+        mStompClient = Stomp.over(Stomp.ConnectionProvider.OKHTTP, "ws://10.0.2.2:8080/ws");
+        mStompClient.connect();
+
+        mStompClient.topic("/chat/messages/" + user.getEmail()).subscribe(topicMessage -> {
+            Log.i("STOMP CLIENT", topicMessage.getPayload());
+            // TODO aqui devemos atualizar o chat, o valor esta dentro de topicMessage.getPayload() em formato JSON
+        });
+
+        sendMessageButton.setOnClickListener(chatViewModel.sendMessage(messageBox, user, adapter, messages, mStompClient, doctor));
     }
 
     @Override

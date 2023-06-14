@@ -1,19 +1,23 @@
 package com.oshiri.healthier.ui.chat;
 
 import android.content.Context;
+import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 
 import androidx.lifecycle.ViewModel;
 
+import com.google.gson.Gson;
 import com.oshiri.healthier.domain.useCases.GetCreateChat;
 import com.oshiri.healthier.domain.useCases.SendMessageUseCase;
 import com.oshiri.healthier.domain.vo.MessageVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 
-import org.json.JSONException;
 
+import java.time.LocalDateTime;
 import java.util.List;
+
+import ua.naiksoftware.stomp.StompClient;
 
 public class ChatViewModel extends ViewModel {
 
@@ -24,23 +28,30 @@ public class ChatViewModel extends ViewModel {
         getCreateChat.invoke(context, view, userVO, doctorVO, messages::addAll);
     }
 
-    public View.OnClickListener sendMessage(EditText messageBox, UserVO user, ChatAdapter adapter,
-                                            View view, Context context, List<MessageVO> messages) {
+    public View.OnClickListener sendMessage(EditText messageBox,
+                                            UserVO user,
+                                            ChatAdapter adapter,
+                                            List<MessageVO> messages,
+                                            StompClient stompClient,
+                                            UserVO doctorVO) {
         return v -> {
-            try {
 
-                String contentMessage = messageBox.getText().toString();
-                if (!contentMessage.isEmpty()) {
-                    sendMessageUseCase.invoke(contentMessage, user, view, context, callback -> {
-                        messages.add(callback.get(0));
-                        adapter.notifyDataSetChanged();
-                    });
-                }
-                messageBox.setText(null);
+            String contentMessage = messageBox.getText().toString();
+            if (!contentMessage.isEmpty()) {
 
-            } catch (JSONException e) {
-                System.out.println(e.getMessage());
+                MessageVO message = new MessageVO(contentMessage, LocalDateTime.now().toString(), user);
+
+                user.setType("patient");
+
+                messages.add(message);
+                adapter.notifyDataSetChanged();
+                String json = new Gson().toJson(message);
+                Log.i("TESTE", json);
+
+                stompClient.send("/app/sendMessage/" + doctorVO.getEmail(), json).subscribe();
             }
+
+            messageBox.setText(null);
         };
     }
 }

@@ -54,7 +54,7 @@ public class ChatDataSource extends BaseDataSource {
 
                         LocalDateTime timeSent = LocalDateTime.parse(timeSentString, DateTimeFormatter.ISO_DATE_TIME);
 
-                        messages.add(new MessageVO(content, timeSent, id.equals(userVO.getId()) ? userVO : doctorVO));
+                        messages.add(new MessageVO(content, timeSent.toString(), id.equals(userVO.getId()) ? userVO : doctorVO));
                     }
 
                     chatCallback.onSuccess(messages);

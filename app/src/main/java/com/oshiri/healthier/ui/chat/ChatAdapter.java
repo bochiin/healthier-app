@@ -50,7 +50,7 @@ public class ChatAdapter extends RecyclerView.Adapter {
         MessageVO messages = this.messages.get(position);
         MessageViewHolder viewHolder = (MessageViewHolder) holder;
         viewHolder.messageContent.setText(messages.getContent());
-        viewHolder.timeMessage.setText(messages.getTimeSent().format(FORMATTER_TIME));
+        viewHolder.timeMessage.setText(messages.getTimeSent());
     }
 
     @Override

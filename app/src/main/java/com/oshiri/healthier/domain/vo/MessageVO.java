@@ -1,16 +1,13 @@
 package com.oshiri.healthier.domain.vo;
 
-import java.sql.Timestamp;
-import java.time.LocalDateTime;
-
 public class MessageVO {
 
     private String content;
-    private LocalDateTime timeSent;
+    private String timeSent;
 
     private UserVO userSent;
 
-    public MessageVO(String content, LocalDateTime timeSent, UserVO userSent) {
+    public MessageVO(String content, String timeSent, UserVO userSent) {
         this.content = content;
         this.timeSent = timeSent;
         this.userSent = userSent;
@@ -24,11 +21,11 @@ public class MessageVO {
         this.content = content;
     }
 
-    public LocalDateTime getTimeSent() {
+    public String getTimeSent() {
         return timeSent;
     }
 
-    public void setTimeSent(LocalDateTime timeSent) {
+    public void setTimeSent(String timeSent) {
         this.timeSent = timeSent;
     }
 

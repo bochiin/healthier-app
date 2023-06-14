@@ -17,8 +17,7 @@ public class SendMessageUseCase {
     private ChatDataSource chatDataSource = new ChatDataSource();
 
     public void invoke(String contentMessage, UserVO userVO, View view, Context context, ChatCallback chatCallback) throws JSONException {
-        MessageVO message = new MessageVO(contentMessage, LocalDateTime.now(), userVO);
 
-        chatDataSource.sendMessage(message, view, context, chatCallback);
+//        chatDataSource.sendMessage(message, view, context, chatCallback);
     }
 }
