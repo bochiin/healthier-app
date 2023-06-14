@@ -88,4 +88,9 @@ public class ChatMessageActivity extends AppCompatActivity {
             adapter.notifyDataSetChanged();
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        mStompClient.disconnect();
+    }
 }

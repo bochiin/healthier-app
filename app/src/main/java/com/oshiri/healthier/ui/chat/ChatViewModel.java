@@ -45,8 +45,8 @@ public class ChatViewModel extends ViewModel {
 
                 messages.add(message);
                 adapter.notifyDataSetChanged();
+
                 String json = new Gson().toJson(message);
-                Log.i("TESTE", json);
 
                 stompClient.send("/app/sendMessage/" + doctorVO.getEmail(), json).subscribe();
             }
