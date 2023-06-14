@@ -48,7 +48,7 @@ public class ChatMessageActivity extends AppCompatActivity {
         UserVO doctor = (UserVO) getIntent().getExtras().getSerializable(DoctorVO.ID_KEY);
 
         List<MessageVO> messages = new ArrayList<>();
-        chatViewModel.loadOldMessages(context, binding.getRoot(), user, doctor, messages);
+//        chatViewModel.loadOldMessages(context, binding.getRoot(), user, doctor, messages); // TODO ainda falta corrigir a consulta
 
         adapter = new ChatAdapter(context, messages, user);
         messagesRecyclerView.setAdapter(adapter);

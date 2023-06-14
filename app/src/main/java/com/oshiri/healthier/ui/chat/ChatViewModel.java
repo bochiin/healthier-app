@@ -17,8 +17,8 @@ import java.util.List;
 
 public class ChatViewModel extends ViewModel {
 
-    private SendMessageUseCase sendMessageUseCase = new SendMessageUseCase();
-    private GetCreateChat getCreateChat = new GetCreateChat();
+    private final SendMessageUseCase sendMessageUseCase = new SendMessageUseCase();
+    private final GetCreateChat getCreateChat = new GetCreateChat();
 
     public void loadOldMessages(Context context, View view, UserVO userVO, UserVO doctorVO, List<MessageVO> messages){
         getCreateChat.invoke(context, view, userVO, doctorVO, messages::addAll);

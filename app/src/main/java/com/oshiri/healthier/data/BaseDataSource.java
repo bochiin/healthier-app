@@ -7,6 +7,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSerializationContext;
 import com.google.gson.JsonSerializer;
+import com.oshiri.healthier.domain.vo.MessageVO;
 import com.oshiri.healthier.domain.vo.health.ECGVO;
 import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
@@ -28,10 +29,10 @@ import java.util.List;
 
 public abstract class BaseDataSource {
 
-//    protected static final String BASE_URL = "http://192.168.0.106:8080/";
+    protected static final String BASE_URL = "http://192.168.0.106:8080/";
 //    public static final String BASE_URL = "http://192.168.15.9:8080/";
 
-    public static final String BASE_URL = "http://10.0.2.2:8080/";
+//    public static final String BASE_URL = "http://10.0.2.2:8080/";
 
     protected static HashMap<String, String> createBasicHeaderAuth(UserVO userVO) {
         HashMap<String, String> headers = new HashMap<>();
@@ -78,6 +79,14 @@ public abstract class BaseDataSource {
 
     public JSONArray toJson(List<ECGVO> ecgvo) throws JSONException {
         return new JSONArray(gson.toJson(ecgvo));
+    }
+
+    public JSONObject toJson(MessageVO message) throws JSONException {
+        JSONObject jsonObject = new JSONObject(gson.toJson(message));
+        String typeUser = message.getUserSent() instanceof PatientVO ? "patient" : "doctor";
+        jsonObject.getJSONObject("userSent").put("type", typeUser);
+
+        return jsonObject;
     }
 
     protected static String getErrorRequestMessage(VolleyError error, String msgDefault) {
