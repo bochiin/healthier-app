@@ -14,10 +14,13 @@ import com.oshiri.healthier.domain.vo.PatientVO;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class PatientDataSource extends BaseDataSource {
 
     public static final String URL_REGISTER_NEW_USER = BASE_URL + "registerPatient";
-    public static final String URL_UPDATE_PASSWORD = BASE_URL + "updatePasswordPatient/%s/%s";
+    public static final String URL_UPDATE_PASSWORD = BASE_URL + "api/updatePasswordPatient/%s/%s";
 
     public void registerNewPatient(Context context, final PatientVO patientVO, View view) throws JSONException {
         JSONObject jsonObject = toJson(patientVO);
@@ -37,7 +40,15 @@ public class PatientDataSource extends BaseDataSource {
         JsonObjectRequest sr = new JsonObjectRequest(Request.Method.PUT, String.format(URL_UPDATE_PASSWORD, oldPassword, newPassword), jsonObject,
                 response -> Snackbar.make(view, "Senha alterada com sucesso.", Snackbar.LENGTH_SHORT).show(),
                 error -> Snackbar.make(view, getErrorRequestMessage(error, "Erro ao salvar senha."), Snackbar.LENGTH_SHORT).show()
-        );
+        ){
+            @Override
+            public Map<String, String> getHeaders() {
+                HashMap<String, String> headers = createBasicHeaderAuth(patientVO);
+                headers.put("Content-Type", "application/json");
+
+                return headers;
+            }
+        };
 
         ConnectionClient.getInstance(context).addToRequestQueue(sr);
     }

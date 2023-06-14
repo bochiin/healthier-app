@@ -66,7 +66,9 @@ public abstract class BaseDataSource {
             .create();
 
     public JSONObject toJson(PatientVO patientVO) throws JSONException {
-        return new JSONObject(gson.toJson(patientVO));
+        JSONObject jsonObject = new JSONObject(gson.toJson(patientVO));
+        jsonObject.put("type", "patient");
+        return jsonObject;
     }
 
     public JSONObject toJson(WeightVO weight) throws JSONException {

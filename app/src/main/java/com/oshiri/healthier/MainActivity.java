@@ -16,12 +16,14 @@ import com.oshiri.healthier.databinding.ActivityMainBinding;
 import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 import com.oshiri.healthier.ui.settings.SettingsActivity;
+import com.oshiri.healthier.ui.weight.WeightActivity;
 
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         PatientVO patient = (PatientVO) getIntent().getExtras().getSerializable(UserVO.ID_KEY);
+        Bundle extras = getIntent().getExtras();
 
         // Iniciando comunicação passiva com a API
         HealthDataManager.getInstance(this, patient);
@@ -38,14 +40,16 @@ public class MainActivity extends AppCompatActivity {
         AppBarConfiguration appBarConfiguration =
                 new AppBarConfiguration.Builder(R.id.navigation_home, R.id.navigation_chat, R.id.navigation_notificacoes).build();
 
-        View configurations = findViewById(R.id.configuration);
-        configurations.setOnClickListener(expandMenu);
+        binding.configuration.setOnClickListener(v -> {
+            Intent intent = new Intent(this, SettingsActivity.class);
+            intent.putExtras(extras);
+
+            startActivity(intent);
+        });
 
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_activity_main);
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
         NavigationUI.setupWithNavController(navView, navController);
     }
-
-    View.OnClickListener expandMenu = view -> startActivity(new Intent(MainActivity.this, SettingsActivity.class));
 
 }
