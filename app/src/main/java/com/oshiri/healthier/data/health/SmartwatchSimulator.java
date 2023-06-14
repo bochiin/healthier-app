@@ -1,17 +1,13 @@
 package com.oshiri.healthier.data.health;
 
-import android.content.Context;
-
 import com.oshiri.healthier.domain.vo.health.ECGVO;
 import com.oshiri.healthier.domain.vo.PatientVO;
 
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -21,7 +17,7 @@ public class SmartwatchSimulator {
 
     private static List<Double> ECG_DATA = new ArrayList<>();
 
-    public static List<ECGVO> getECGRecord(PatientVO patientVO, Context context) throws IOException {
+    public static List<ECGVO> getECGRecord(PatientVO patientVO) throws IOException {
         List<ECGVO> ecgRecord = new ArrayList<>();
 
         LocalDateTime recordDate = LocalDateTime.now();

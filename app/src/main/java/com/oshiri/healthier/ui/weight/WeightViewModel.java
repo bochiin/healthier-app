@@ -41,7 +41,7 @@ public class WeightViewModel extends ViewModel {
                 LocalDateTime dateWeight = LocalDateTime.of(TextInputLayoutUtils.getLocalDate(binding.dateWeightField), LocalTime.MIN);
                 Double weight = Double.parseDouble(TextInputLayoutUtils.getValue(binding.weight));
 
-                saveWeightUseCase.invoke(context, new WeightVO(weight, patientVO, dateWeight));
+                saveWeightUseCase.invoke(context, binding.getRoot(), new WeightVO(weight, patientVO, dateWeight));
             } catch (JSONException e) {
                 throw new RuntimeException(e);
             }

@@ -41,7 +41,7 @@ public class SleepPeriodViewModel extends ViewModel {
                 LocalDateTime dateSleepStartField = TextInputLayoutUtils.getLocalDateTime(binding.dateSleepStartField);
                 LocalDateTime dateSleepEndField = TextInputLayoutUtils.getLocalDateTime(binding.dateSleepEndField);
 
-                sleepPeriodUseCase.invoke(context, new SleepPeriodVO(dateSleepStartField, dateSleepEndField, LocalDateTime.now(), patientVO));
+                sleepPeriodUseCase.invoke(context, binding.getRoot(), new SleepPeriodVO(dateSleepStartField, dateSleepEndField, LocalDateTime.now(), patientVO));
             } catch (JSONException e) {
                 throw new RuntimeException(e);
             }

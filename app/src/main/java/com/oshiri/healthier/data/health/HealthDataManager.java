@@ -49,7 +49,7 @@ public class HealthDataManager {
             @Override
             public void run() {
                 try {
-                    ecgDataSource.saveRecord(context, SmartwatchSimulator.getECGRecord(patient, context));
+                    ecgDataSource.saveRecord(context, SmartwatchSimulator.getECGRecord(patient));
                 } catch (JSONException | IOException e) {
                     throw new RuntimeException(e);
                 }

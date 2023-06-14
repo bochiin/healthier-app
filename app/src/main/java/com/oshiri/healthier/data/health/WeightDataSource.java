@@ -16,7 +16,6 @@ import com.google.gson.JsonParser;
 import com.oshiri.healthier.data.BaseDataSource;
 import com.oshiri.healthier.data.ConnectionClient;
 import com.oshiri.healthier.domain.vo.PatientVO;
-import com.oshiri.healthier.domain.vo.health.SleepPeriodVO;
 import com.oshiri.healthier.domain.vo.health.WeightVO;
 
 import org.json.JSONException;
@@ -35,12 +34,12 @@ public class WeightDataSource extends BaseDataSource {
     private static final String URL_SAVE_RECORD = BASE_URL + "api/saveWeight";
     private static final String URL_GET_WEIGHT = BASE_URL + "api/getWeight/";
 
-    public void saveRecord(Context context, WeightVO weightVO) throws JSONException {
+    public void saveRecord(Context context, View view, WeightVO weightVO) throws JSONException {
         JSONObject jsonObject = toJson(weightVO);
 
         JsonObjectRequest sr = new JsonObjectRequest(Request.Method.POST, URL_SAVE_RECORD, jsonObject,
-                response -> { },
-                error -> System.out.print("Erro ao salvar peso")) {
+                response -> Snackbar.make(view, "Registro de peso salvo com sucesso!", Snackbar.LENGTH_SHORT).show(),
+                error -> Snackbar.make(view, "Erro ao salvar peso", Snackbar.LENGTH_SHORT).show()) {
 
             @Override
             public Map<String, String> getHeaders() {

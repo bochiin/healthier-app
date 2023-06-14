@@ -35,12 +35,12 @@ public class SleepPeriodDataSource extends BaseDataSource {
 
     private static final String URL_GET_SLEEP_PERIOD = BASE_URL + "api/getSleepPeriodRecords/";
 
-    public void saveRecord(Context context, SleepPeriodVO sleepPeriodVO) throws JSONException {
+    public void saveRecord(Context context, View view, SleepPeriodVO sleepPeriodVO) throws JSONException {
         JSONObject jsonObject = toJson(sleepPeriodVO);
 
         JsonObjectRequest sr = new JsonObjectRequest(Request.Method.POST, URL_SAVE_RECORD, jsonObject,
-                response -> { },
-                error -> System.out.print("Erro ao salvar período de sono")) {
+                response -> Snackbar.make(view, "Período de sono salvo com sucesso!", Snackbar.LENGTH_SHORT).show(),
+                error -> Snackbar.make(view, "Erro ao salvar período de sono", Snackbar.LENGTH_SHORT).show()) {
 
             @Override
             public Map<String, String> getHeaders() {
