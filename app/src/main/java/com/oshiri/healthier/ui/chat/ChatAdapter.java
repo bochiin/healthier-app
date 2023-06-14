@@ -14,8 +14,8 @@ import com.oshiri.healthier.domain.vo.MessageVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 
@@ -23,9 +23,11 @@ public class ChatAdapter extends RecyclerView.Adapter {
 
     Context context;
     UserVO userVO;
-    ArrayList<MessageVO> messages;
+    List<MessageVO> messages;
 
-    public ChatAdapter(Context context, ArrayList<MessageVO> messages, UserVO userVO) {
+    DateTimeFormatter FORMATTER_TIME = DateTimeFormatter.ofPattern("HH:mm");
+
+    public ChatAdapter(Context context, List<MessageVO> messages, UserVO userVO) {
         this.context = context;
         this.messages = messages;
         this.userVO = userVO;
@@ -48,7 +50,7 @@ public class ChatAdapter extends RecyclerView.Adapter {
         MessageVO messages = this.messages.get(position);
         MessageViewHolder viewHolder = (MessageViewHolder) holder;
         viewHolder.messageContent.setText(messages.getContent());
-        viewHolder.timeMessage.setText(messages.getTimeSent().format(DateTimeFormatter.ISO_LOCAL_TIME));
+        viewHolder.timeMessage.setText(messages.getTimeSent().format(FORMATTER_TIME));
     }
 
     @Override

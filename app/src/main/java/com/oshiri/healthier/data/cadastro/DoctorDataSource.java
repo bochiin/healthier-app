@@ -26,31 +26,24 @@ import java.util.Map;
 import java.util.Objects;
 
 public class DoctorDataSource extends BaseDataSource {
-    public static final String URL_CONSULT_USERS = BASE_URL + "api/users";
+    public static final String URL_CONSULT_USERS = BASE_URL + "api/associationPatient/";
 
     public void getUsers(Context context, View view, UserVO userVO, UsersCallback callback) {
-        StringRequest stringRequest = new StringRequest(Request.Method.GET, URL_CONSULT_USERS,
+        StringRequest stringRequest = new StringRequest(Request.Method.GET, URL_CONSULT_USERS + userVO.getId(),
                 response -> {
-                    List<UserVO> users = new ArrayList<>();
 
-                    JsonElement jsonElement = JsonParser.parseString(response);
+                    JsonObject jsonObject = JsonParser.parseString(response).getAsJsonObject();
 
-                    for (JsonElement element : jsonElement.getAsJsonArray()) {
-                        JsonObject jsonObject = element.getAsJsonObject();
+                    JsonObject doctorJson = jsonObject.get("doctor").getAsJsonObject();
+                    Long id = doctorJson.get("id").getAsLong();
+                    String name = doctorJson.get("name").getAsString();
+                    String surname = doctorJson.get("surname").getAsString();
+                    String email = doctorJson.get("email").getAsString();
 
-                        Long id = jsonObject.get("id").getAsLong();
-                        String name = jsonObject.get("name").getAsString();
-                        String surname = jsonObject.get("surname").getAsString();
-                        String email = jsonObject.get("email").getAsString();
+                    DoctorVO doctor = new DoctorVO(name, surname, email, "", "");
+                    doctor.setId(id);
 
-                        UserVO user = new DoctorVO(name, surname, email, "", "");
-                        user.setId(id);
-
-                        if(!Objects.equals(user.getId(), userVO.getId()))
-                            users.add(user);
-                    }
-
-                    callback.onSuccess(users);
+                    callback.onSuccess(List.of(doctor));
                 }, error -> Snackbar.make(view, "Erro ao buscar usuários", Snackbar.LENGTH_SHORT).show()) {
 
             @Override

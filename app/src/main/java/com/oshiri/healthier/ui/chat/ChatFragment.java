@@ -17,6 +17,8 @@ import com.oshiri.healthier.domain.useCases.GetUsersUseCase;
 import com.oshiri.healthier.domain.vo.DoctorVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 
+import java.util.List;
+
 public class ChatFragment extends Fragment {
 
     private FragmentChatBinding binding;

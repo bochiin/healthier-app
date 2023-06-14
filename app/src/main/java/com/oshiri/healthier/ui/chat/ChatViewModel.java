@@ -1,40 +1,46 @@
 package com.oshiri.healthier.ui.chat;
 
+import android.content.Context;
 import android.view.View;
 import android.widget.EditText;
 
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.oshiri.healthier.domain.useCases.GetCreateChat;
 import com.oshiri.healthier.domain.useCases.SendMessageUseCase;
 import com.oshiri.healthier.domain.vo.MessageVO;
-import com.oshiri.healthier.domain.vo.PatientVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 
-import java.time.LocalDateTime;
+import org.json.JSONException;
+
+import java.util.List;
 
 public class ChatViewModel extends ViewModel {
 
-    private final MutableLiveData<String> mText;
     private SendMessageUseCase sendMessageUseCase = new SendMessageUseCase();
+    private GetCreateChat getCreateChat = new GetCreateChat();
 
-    public ChatViewModel() {
-        mText = new MutableLiveData<>();
-        mText.setValue("Chat fragment");
+    public void loadOldMessages(Context context, View view, UserVO userVO, UserVO doctorVO, List<MessageVO> messages){
+        getCreateChat.invoke(context, view, userVO, doctorVO, messages::addAll);
     }
-    
-    public View.OnClickListener sendMessage(EditText messageBox, UserVO user) {
-        return view -> {
-            String contentMessage = messageBox.getText().toString();
-            if (!contentMessage.isEmpty()) {
-                sendMessageUseCase.invoke(contentMessage, user);
+
+    public View.OnClickListener sendMessage(EditText messageBox, UserVO user, ChatAdapter adapter,
+                                            View view, Context context, List<MessageVO> messages) {
+        return v -> {
+            try {
+
+                String contentMessage = messageBox.getText().toString();
+                if (!contentMessage.isEmpty()) {
+                    sendMessageUseCase.invoke(contentMessage, user, view, context, callback -> {
+                        messages.add(callback.get(0));
+                        adapter.notifyDataSetChanged();
+                    });
+                }
                 messageBox.setText(null);
+
+            } catch (JSONException e) {
+                System.out.println(e.getMessage());
             }
         };
-    }
-
-    public LiveData<String> getText() {
-        return mText;
     }
 }
