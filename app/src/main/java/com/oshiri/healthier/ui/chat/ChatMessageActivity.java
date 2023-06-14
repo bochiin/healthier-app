@@ -1,5 +1,6 @@
 package com.oshiri.healthier.ui.chat;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
@@ -18,6 +19,9 @@ import com.oshiri.healthier.domain.vo.DoctorVO;
 import com.oshiri.healthier.domain.vo.MessageVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 
+import org.json.JSONObject;
+
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,6 +38,7 @@ public class ChatMessageActivity extends AppCompatActivity {
 
     private StompClient mStompClient;
 
+    @SuppressLint("CheckResult")
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -54,7 +59,7 @@ public class ChatMessageActivity extends AppCompatActivity {
         UserVO doctor = (UserVO) getIntent().getExtras().getSerializable(DoctorVO.ID_KEY);
 
         List<MessageVO> messages = new ArrayList<>();
-//        chatViewModel.loadOldMessages(context, binding.getRoot(), user, doctor, messages); // TODO ainda falta corrigir a consulta
+        chatViewModel.loadOldMessages(context, binding.getRoot(), user, doctor, messages); // TODO ainda falta corrigir a consulta
 
         adapter = new ChatAdapter(context, messages, user);
         messagesRecyclerView.setAdapter(adapter);
@@ -64,15 +69,30 @@ public class ChatMessageActivity extends AppCompatActivity {
 
         binding.doctorName.setText(doctor.getName());
 
-        mStompClient = Stomp.over(Stomp.ConnectionProvider.OKHTTP, "ws://10.0.2.2:8080/ws");
+        mStompClient = Stomp.over(Stomp.ConnectionProvider.OKHTTP, "ws://192.168.0.106:8080/ws");
         mStompClient.connect();
 
-        mStompClient.topic("/chat/messages/" + user.getEmail()).subscribe(topicMessage -> {
-            Log.i("STOMP CLIENT", topicMessage.getPayload());
-            // TODO aqui devemos atualizar o chat, o valor esta dentro de topicMessage.getPayload() em formato JSON
-        });
+        mStompClient.topic("/chat/messages/" + user.getEmail()).subscribe(
+                topicMessage -> {
+                    Log.i("STOMP CLIENT", topicMessage.getPayload());
+                    JSONObject jsonObject = new JSONObject(topicMessage.getPayload());
 
+                    String content = jsonObject.getString("content");
+                    String timeSent = jsonObject.getString("timeSent");
+
+                    MessageVO message = new MessageVO(content, timeSent, doctor);
+                    updateChat(messages, message);
+                }
+
+        );
         sendMessageButton.setOnClickListener(chatViewModel.sendMessage(messageBox, user, adapter, messages, mStompClient, doctor));
+    }
+
+    public void updateChat(List<MessageVO> messages, MessageVO newMessage){
+        messages.clear();
+        messages.add(newMessage);
+        adapter.notifyDataSetChanged();
+
     }
 
     @Override
