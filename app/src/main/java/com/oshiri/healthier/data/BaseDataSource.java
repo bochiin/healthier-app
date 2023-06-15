@@ -67,7 +67,6 @@ public abstract class BaseDataSource {
 
     public JSONObject toJson(PatientVO patientVO) throws JSONException {
         JSONObject jsonObject = new JSONObject(gson.toJson(patientVO));
-        jsonObject.put("type", "patient");
         return jsonObject;
     }
 
@@ -81,14 +80,6 @@ public abstract class BaseDataSource {
 
     public JSONArray toJson(List<ECGVO> ecgvo) throws JSONException {
         return new JSONArray(gson.toJson(ecgvo));
-    }
-
-    public JSONObject toJson(MessageVO message) throws JSONException {
-        JSONObject jsonObject = new JSONObject(gson.toJson(message));
-        String typeUser = message.getUserSent() instanceof PatientVO ? "patient" : "doctor";
-        jsonObject.getJSONObject("userSent").put("type", typeUser);
-
-        return jsonObject;
     }
 
     protected static String getErrorRequestMessage(VolleyError error, String msgDefault) {

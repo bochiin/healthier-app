@@ -15,14 +15,17 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.oshiri.healthier.R;
 import com.oshiri.healthier.databinding.ActivityChatMessageBinding;
+import com.oshiri.healthier.domain.vo.ChatVO;
 import com.oshiri.healthier.domain.vo.DoctorVO;
 import com.oshiri.healthier.domain.vo.MessageVO;
 import com.oshiri.healthier.domain.vo.UserVO;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import ua.naiksoftware.stomp.Stomp;
@@ -57,42 +60,49 @@ public class ChatMessageActivity extends AppCompatActivity {
         Context context = getApplicationContext();
         UserVO user = (UserVO) getIntent().getExtras().getSerializable(UserVO.ID_KEY);
         UserVO doctor = (UserVO) getIntent().getExtras().getSerializable(DoctorVO.ID_KEY);
+        binding.doctorName.setText(doctor.getName());
+        backButton.setOnClickListener(view -> finish());
 
         List<MessageVO> messages = new ArrayList<>();
-        chatViewModel.loadOldMessages(context, binding.getRoot(), user, doctor, messages); // TODO ainda falta corrigir a consulta
 
         adapter = new ChatAdapter(context, messages, user);
         messagesRecyclerView.setAdapter(adapter);
         messagesRecyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        backButton.setOnClickListener(view -> finish());
+        chatViewModel.loadOldMessages(context, binding.getRoot(), user, doctor, chat -> {
+            messages.addAll(chat.getMessages());
+            messages.sort(Comparator.comparing(MessageVO::getId));
+            adapter.notifyDataSetChanged();
 
-        binding.doctorName.setText(doctor.getName());
+            mStompClient = Stomp.over(Stomp.ConnectionProvider.OKHTTP, "ws://192.168.0.106:8080/ws");
+            mStompClient.connect();
 
-        mStompClient = Stomp.over(Stomp.ConnectionProvider.OKHTTP, "ws://192.168.0.106:8080/ws");
-        mStompClient.connect();
+            mStompClient.topic("/chat/messages/" + user.getEmail()).subscribe(
+                    topicMessage -> runOnUiThread(() -> {
+                        Log.i("STOMP CLIENT", topicMessage.getPayload());
+                        JSONObject jsonObject = null;
+                        try {
+                            jsonObject = new JSONObject(topicMessage.getPayload());
+                            String content = jsonObject.getString("content");
+                            String timeSent = jsonObject.getString("timeSent");
 
-        mStompClient.topic("/chat/messages/" + user.getEmail()).subscribe(
-                topicMessage -> {
-                    Log.i("STOMP CLIENT", topicMessage.getPayload());
-                    JSONObject jsonObject = new JSONObject(topicMessage.getPayload());
+                            MessageVO message = new MessageVO(content, timeSent, doctor, chat);
+                            updateChat(messages, message);
 
-                    String content = jsonObject.getString("content");
-                    String timeSent = jsonObject.getString("timeSent");
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+                    })
+            );
 
-                    MessageVO message = new MessageVO(content, timeSent, doctor);
-                    updateChat(messages, message);
-                }
+            sendMessageButton.setOnClickListener(chatViewModel.sendMessage(messageBox, user, adapter, messages, mStompClient, doctor, chat));
+        });
 
-        );
-        sendMessageButton.setOnClickListener(chatViewModel.sendMessage(messageBox, user, adapter, messages, mStompClient, doctor));
     }
 
     public void updateChat(List<MessageVO> messages, MessageVO newMessage){
-        messages.clear();
         messages.add(newMessage);
         adapter.notifyDataSetChanged();
-
     }
 
     @Override

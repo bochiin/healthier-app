@@ -16,6 +16,7 @@ import com.google.gson.JsonParser;
 import com.oshiri.healthier.data.BaseDataSource;
 import com.oshiri.healthier.data.ConnectionClient;
 import com.oshiri.healthier.data.health.ChatCallback;
+import com.oshiri.healthier.domain.vo.ChatVO;
 import com.oshiri.healthier.domain.vo.DoctorVO;
 import com.oshiri.healthier.domain.vo.MessageVO;
 import com.oshiri.healthier.domain.vo.PatientVO;
@@ -35,30 +36,36 @@ import java.util.Map;
 
 public class ChatDataSource extends BaseDataSource {
 
-    public static final String URL_SEND_MESSAGE = BASE_URL + "api/message";
-    public static final String URL_GET_CREATE_CHAT = BASE_URL + "api/chat";
+    public static final String URL_GET_CREATE_CHAT = BASE_URL + "api/chatFindCreate/%s/%s";
 
     public void getCreateChat(Context context, View view, UserVO userVO, UserVO doctorVO, ChatCallback chatCallback) {
-        StringRequest stringRequest = new StringRequest(Request.Method.GET, URL_GET_CREATE_CHAT + userVO.getId() + "/" + doctorVO.getId(),
+        StringRequest stringRequest = new StringRequest(Request.Method.GET, String.format(URL_GET_CREATE_CHAT, doctorVO.getId(), userVO.getId()),
                 response -> {
                     List<MessageVO> messages = new ArrayList<>();
 
                     JsonElement jsonElement = JsonParser.parseString(response);
+                    JsonObject json = jsonElement.getAsJsonObject();
 
-                    for (JsonElement element : jsonElement.getAsJsonArray()) {
-                        JsonObject jsonObject = element.getAsJsonObject();
+                    ChatVO chat = new ChatVO();
+                    chat.setId(Long.parseLong(json.get("id").getAsString()));
 
-                        String content = jsonObject.get("content").getAsString();
-                        Long id = jsonObject.getAsJsonObject("userSent").get("id").getAsLong();
-                        String timeSentString = jsonObject.get("timeSent").getAsString();
+                    for (JsonElement element : json.get("messages").getAsJsonArray()) {
+                        JsonObject msg = element.getAsJsonObject();
+
+                        String content = msg.get("content").getAsString();
+                        Long idUserSent = msg.getAsJsonObject("userSent").get("id").getAsLong();
+                        String timeSentString = msg.get("timeSent").getAsString();
+                        Long id = msg.get("id").getAsLong();
 
                         LocalDateTime timeSent = LocalDateTime.parse(timeSentString, DateTimeFormatter.ISO_DATE_TIME);
 
-                        messages.add(new MessageVO(content, timeSent.toString(), id.equals(userVO.getId()) ? userVO : doctorVO));
+                        messages.add(new MessageVO(id, content, timeSent.toString(), idUserSent.equals(userVO.getId()) ? userVO : doctorVO, chat));
                     }
 
-                    chatCallback.onSuccess(messages);
-                }, error -> Snackbar.make(view, "Erro ao buscar periodos", Snackbar.LENGTH_SHORT).show()) {
+                    chat.setMessages(messages);
+
+                    chatCallback.onSuccess(chat);
+                }, error -> Snackbar.make(view, "Erro ao buscar histórico de mensagens", Snackbar.LENGTH_SHORT).show()) {
 
             @Override
             public Map<String, String> getHeaders() {
@@ -77,28 +84,6 @@ public class ChatDataSource extends BaseDataSource {
         };
 
         ConnectionClient.getInstance(context).addToRequestQueue(stringRequest);
-    }
-
-    public void sendMessage(MessageVO message, View view, Context context, ChatCallback chatCallback) throws JSONException {
-
-        JSONObject json = toJson(message);
-        JsonObjectRequest sr = new JsonObjectRequest(Request.Method.POST, URL_SEND_MESSAGE, json,
-                response -> {
-                    chatCallback.onSuccess(List.of(message));
-                },
-                error -> Snackbar.make(view, getErrorRequestMessage(error, "Erro ao enviar mensagem"), Snackbar.LENGTH_SHORT).show()
-
-        ){
-            @Override
-            public Map<String, String> getHeaders() {
-                HashMap<String, String> headers = createBasicHeaderAuth(message.getUserSent());
-                headers.put("Content-Type", "application/json");
-
-                return headers;
-            }
-        };
-
-        ConnectionClient.getInstance(context).addToRequestQueue(sr);
     }
 
 }

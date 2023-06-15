@@ -22,6 +22,8 @@ public class PatientVO extends UserVO implements Serializable {
 
     private List<WeightVO> weights;
 
+    private String type = "patient";
+
     public PatientVO(String name, String surname, String email, String password, String confirmPassword, LocalDate dateOfBirth) {
         super(name, surname, email, password, confirmPassword);
         setDateOfBirth(dateOfBirth);
@@ -77,5 +79,13 @@ public class PatientVO extends UserVO implements Serializable {
 
     public void setWeights(List<WeightVO> weights) {
         this.weights = weights;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
     }
 }

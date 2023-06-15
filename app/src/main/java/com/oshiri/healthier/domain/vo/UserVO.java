@@ -12,8 +12,6 @@ public abstract class UserVO implements Serializable {
     private String confirmPassword;
     private String token;
 
-    private String type;
-
     public static final String ID_KEY = "USER";
 
     public UserVO(String name, String surname, String email, String password, String confirmPassword) {
@@ -83,14 +81,6 @@ public abstract class UserVO implements Serializable {
 
     public void setToken(String token) {
         this.token = token;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
     }
 
     @Override
