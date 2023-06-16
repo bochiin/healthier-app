@@ -76,7 +76,7 @@ public class SleepPeriodFragment extends Fragment {
                     // Show time in local version
                     Date timeMilliseconds = new Date(emissionsMilliSince1970Time);
 
-                    SimpleDateFormat dateTimeFormat = new SimpleDateFormat("d/M/yyyy");
+                    SimpleDateFormat dateTimeFormat = new SimpleDateFormat("d/M");
 
                     return dateTimeFormat.format(timeMilliseconds);
                 }
@@ -95,6 +95,7 @@ public class SleepPeriodFragment extends Fragment {
             });
             barchart.setData(barData);
             barchart.getDescription().setEnabled(false);
+            barchart.setFitBars(true);
             barchart.invalidate();
         });
 
